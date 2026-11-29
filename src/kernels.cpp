@@ -551,6 +551,178 @@ std::vector<std::uint8_t> step_sparse_rvv_fused_multi(
   throw std::invalid_argument("RVV multi-accumulator count must be 1, 2 or 4");
 }
 
+// Matched conventional one-timestep LMUL2 controls. Identical active-list,
+ // accumulation order (for each K) and LIF operation sequence to LMUL1.
+static std::vector<std::uint8_t> fused_m2_acc1(
+    const Layer& layer, const std::vector<float>& input_major_weights,
+    const std::vector<float>& input_spikes, State& state) {
+#if defined(__riscv_vector)
+  validate_input(layer, input_spikes, state);
+  if (input_major_weights.size() != layer.weights.size()) {
+    throw std::invalid_argument("Input-major weight shape mismatch");
+  }
+
+  // Extract active input indices once per timestep, as in sparse_rvv.
+  std::vector<std::size_t> active;
+  active.reserve(layer.inputs);
+  for (std::size_t j = 0; j < layer.inputs; ++j) {
+    if (input_spikes[j] == 1.0F) active.push_back(j);
+  }
+
+  std::vector<std::uint8_t> output(layer.outputs);
+  for (std::size_t i = 0; i < layer.outputs;) {
+    const std::size_t vl = __riscv_vsetvl_e32m2(layer.outputs - i);
+
+    // Keep all currents for this block in the vector accumulator.
+    vfloat32m2_t current = __riscv_vfmv_v_f_f32m2(0.0F, vl);
+    for (std::size_t j : active) {
+      const vfloat32m2_t weights = __riscv_vle32_v_f32m2(
+          input_major_weights.data() + j * layer.outputs + i, vl);
+      current = __riscv_vfadd_vv_f32m2(current, weights, vl);
+    }
+
+    // Use the accumulator directly, without a current-array store/reload.
+    const vfloat32m2_t potential = __riscv_vle32_v_f32m2(
+        state.voltage.data() + i, vl);
+    const vfloat32m2_t bias = __riscv_vle32_v_f32m2(
+        layer.bias.data() + i, vl);
+    vfloat32m2_t voltage = __riscv_vfmul_vf_f32m2(
+        potential, layer.beta, vl);
+    voltage = __riscv_vfadd_vv_f32m2(voltage, current, vl);
+    voltage = __riscv_vfadd_vv_f32m2(voltage, bias, vl);
+
+    // Independently spike/reset each lane, exactly as in advance_rvv.
+    const vbool32_t fired = __riscv_vmfge_vf_f32m2_b16(
+        voltage, layer.threshold, vl);
+    const vfloat32m2_t zero = __riscv_vfmv_v_f_f32m2(0.0F, vl);
+    const vfloat32m2_t next = __riscv_vmerge_vvm_f32m2(
+        voltage, zero, fired, vl);
+    __riscv_vse32_v_f32m2(state.voltage.data() + i, next, vl);
+
+    // Encode the per-lane spike mask as 0/1 bytes for the existing API.
+    const vuint32m2_t zeros = __riscv_vmv_v_x_u32m2(0, vl);
+    const vuint32m2_t ones = __riscv_vmv_v_x_u32m2(1, vl);
+    const vuint32m2_t spikes32 = __riscv_vmerge_vvm_u32m2(
+        zeros, ones, fired, vl);
+    const vuint16m1_t spikes16 = __riscv_vnsrl_wx_u16m1(
+        spikes32, 0, vl);
+    const vuint8mf2_t spikes8 = __riscv_vnsrl_wx_u8mf2(
+        spikes16, 0, vl);
+    __riscv_vse8_v_u8mf2(output.data() + i, spikes8, vl);
+    i += vl;
+  }
+  return output;
+#else
+  (void)layer;
+  (void)input_major_weights;
+  (void)input_spikes;
+  (void)state;
+  throw std::runtime_error("Fused sparse RVV requires a RISC-V vector target");
+#endif
+}
+
+#if defined(__riscv_vector)
+template <int K>
+std::vector<std::uint8_t> fused_multi_m2_impl(
+    const Layer& layer, const std::vector<float>& input_major_weights,
+    const std::vector<float>& input_spikes, State& state) {
+  static_assert(K == 2 || K == 4);
+  validate_input(layer, input_spikes, state);
+  if (input_major_weights.size() != layer.weights.size()) {
+    throw std::invalid_argument("Input-major weight shape mismatch");
+  }
+
+  // Identical spike extraction and LIF dynamics to the fused baseline.
+  std::vector<std::size_t> active;
+  active.reserve(layer.inputs);
+  for (std::size_t j = 0; j < layer.inputs; ++j) {
+    if (input_spikes[j] == 1.0F) active.push_back(j);
+  }
+
+  std::vector<std::uint8_t> output(layer.outputs);
+  for (std::size_t i = 0; i < layer.outputs;) {
+    const std::size_t vl = __riscv_vsetvl_e32m2(layer.outputs - i);
+    vfloat32m2_t a0 = __riscv_vfmv_v_f_f32m2(0.0F, vl);
+    vfloat32m2_t a1 = __riscv_vfmv_v_f_f32m2(0.0F, vl);
+    vfloat32m2_t a2 = __riscv_vfmv_v_f_f32m2(0.0F, vl);
+    vfloat32m2_t a3 = __riscv_vfmv_v_f_f32m2(0.0F, vl);
+
+    // Unroll by K; each add depends only on its own accumulator.
+    std::size_t a = 0;
+    for (; a + K <= active.size(); a += K) {
+      const vfloat32m2_t w0 = __riscv_vle32_v_f32m2(
+          input_major_weights.data() + active[a] * layer.outputs + i, vl);
+      a0 = __riscv_vfadd_vv_f32m2(a0, w0, vl);
+      const vfloat32m2_t w1 = __riscv_vle32_v_f32m2(
+          input_major_weights.data() + active[a + 1] * layer.outputs + i, vl);
+      a1 = __riscv_vfadd_vv_f32m2(a1, w1, vl);
+      if constexpr (K == 4) {
+        const vfloat32m2_t w2 = __riscv_vle32_v_f32m2(
+            input_major_weights.data() + active[a + 2] * layer.outputs + i, vl);
+        a2 = __riscv_vfadd_vv_f32m2(a2, w2, vl);
+        const vfloat32m2_t w3 = __riscv_vle32_v_f32m2(
+            input_major_weights.data() + active[a + 3] * layer.outputs + i, vl);
+        a3 = __riscv_vfadd_vv_f32m2(a3, w3, vl);
+      }
+    }
+    // Handle remaining 0..K-1 active inputs; no contributions are discarded.
+    for (; a < active.size(); ++a) {
+      const vfloat32m2_t w = __riscv_vle32_v_f32m2(
+          input_major_weights.data() + active[a] * layer.outputs + i, vl);
+      a0 = __riscv_vfadd_vv_f32m2(a0, w, vl);
+    }
+
+    // Combining chains changes FP summation order; verify spikes externally.
+    vfloat32m2_t current = __riscv_vfadd_vv_f32m2(a0, a1, vl);
+    if constexpr (K == 4) {
+      const vfloat32m2_t a23 = __riscv_vfadd_vv_f32m2(a2, a3, vl);
+      current = __riscv_vfadd_vv_f32m2(current, a23, vl);
+    }
+
+    // Same fused LIF update, threshold, hard reset, and uint8 output encoding.
+    const vfloat32m2_t potential = __riscv_vle32_v_f32m2(
+        state.voltage.data() + i, vl);
+    const vfloat32m2_t bias = __riscv_vle32_v_f32m2(
+        layer.bias.data() + i, vl);
+    vfloat32m2_t voltage = __riscv_vfmul_vf_f32m2(
+        potential, layer.beta, vl);
+    voltage = __riscv_vfadd_vv_f32m2(voltage, current, vl);
+    voltage = __riscv_vfadd_vv_f32m2(voltage, bias, vl);
+
+    const vbool32_t fired = __riscv_vmfge_vf_f32m2_b16(
+        voltage, layer.threshold, vl);
+    const vfloat32m2_t zero = __riscv_vfmv_v_f_f32m2(0.0F, vl);
+    const vfloat32m2_t next = __riscv_vmerge_vvm_f32m2(
+        voltage, zero, fired, vl);
+    __riscv_vse32_v_f32m2(state.voltage.data() + i, next, vl);
+
+    const vuint32m2_t zeros = __riscv_vmv_v_x_u32m2(0, vl);
+    const vuint32m2_t ones = __riscv_vmv_v_x_u32m2(1, vl);
+    const vuint32m2_t spikes32 = __riscv_vmerge_vvm_u32m2(
+        zeros, ones, fired, vl);
+    const vuint16m1_t spikes16 = __riscv_vnsrl_wx_u16m1(
+        spikes32, 0, vl);
+    const vuint8mf2_t spikes8 = __riscv_vnsrl_wx_u8mf2(
+        spikes16, 0, vl);
+    __riscv_vse8_v_u8mf2(output.data() + i, spikes8, vl);
+    i += vl;
+  }
+  return output;
+}
+#endif
+
+
+std::vector<std::uint8_t> step_sparse_rvv_fused_m2(
+    const Layer& layer, const std::vector<float>& weights,
+    const std::vector<float>& spikes, State& state, int accumulators) {
+  if (accumulators == 1) return fused_m2_acc1(layer, weights, spikes, state);
+#if defined(__riscv_vector)
+  if (accumulators == 2) return fused_multi_m2_impl<2>(layer, weights, spikes, state);
+  if (accumulators == 4) return fused_multi_m2_impl<4>(layer, weights, spikes, state);
+#endif
+  throw std::invalid_argument("LMUL2 accumulator count must be 1, 2 or 4 on RVV");
+}
+
 bool rvv_available() {
 #if defined(__riscv_vector)
   return true;

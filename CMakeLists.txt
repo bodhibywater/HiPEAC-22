@@ -46,3 +46,13 @@ if(SNN_GEM5)
   target_include_directories(snn_mnist PRIVATE "${GEM5_ROOT}/include")
   target_link_libraries(snn_mnist PRIVATE "${M5_LIBRARY}")
 endif()
+
+# Controlled recurrence microbenchmark; separate from MNIST classification.
+add_executable(snn_recurrence src/recurrence_bench.cpp)
+target_link_libraries(snn_recurrence PRIVATE snn_kernels)
+target_compile_options(snn_recurrence PRIVATE -O3 -Wall -Wextra -Wpedantic -fno-fast-math)
+if(SNN_GEM5)
+  target_compile_definitions(snn_recurrence PRIVATE SNN_GEM5=1)
+  target_include_directories(snn_recurrence PRIVATE "${GEM5_ROOT}/include")
+  target_link_libraries(snn_recurrence PRIVATE "${M5_LIBRARY}")
+endif()

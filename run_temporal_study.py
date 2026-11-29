@@ -21,6 +21,7 @@ import time
 BASE = ["sparse_scalar_im", "dense_rvv_fused", "sparse_rvv_fused",
         "sparse_rvv_fused_acc2", "sparse_rvv_fused_acc4"]
 SPARSE = BASE[2:]
+M2 = [f"sparse_rvv_fused_m2_acc{k}" for k in (1, 2, 4)]
 A = ["sparse_rvv_temporal4_weights", "sparse_rvv_temporal4"]
 
 def tile(b, m, shared, resident):
@@ -119,6 +120,8 @@ def metadata(mode):
     if match:
         b, m, s, r = match.groups()
         return dict(family="tile", window=int(b), lmul=int(m), weight_sharing=int(s == "shared"), membrane_resident=int(r == "reg"))
+    if mode in M2:
+        return dict(family="baseline", window=1, lmul=2, weight_sharing=0, membrane_resident=0)
     if mode in A:
         return dict(family="A", window=4, lmul=1, weight_sharing=1, membrane_resident=int(mode == A[1]))
     return dict(family="baseline", window=1, lmul=1 if mode != BASE[0] else "", weight_sharing=0, membrane_resident=0)
@@ -253,7 +256,7 @@ def main():
     p.add_argument("--fail-fast", action="store_true")
     a = p.parse_args()
     if a.suite == "custom":
-        if not a.modes or any(m not in SUITES["full"] for m in a.modes):
+        if not a.modes or any(m not in SUITES["full"] + M2 for m in a.modes):
             p.error("--suite custom requires recognised --modes")
         modes = list(dict.fromkeys(a.modes))
     else:

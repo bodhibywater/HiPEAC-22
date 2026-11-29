@@ -126,11 +126,21 @@ Workload read_workload(const std::string& path) {
   return workload;
 }
 
+// Identify the three matched LMUL2 conventional controls.
+bool is_m2_control(const std::string& mode) {
+  return mode == "sparse_rvv_fused_m2_acc1" ||
+         mode == "sparse_rvv_fused_m2_acc2" ||
+         mode == "sparse_rvv_fused_m2_acc4";
+}
+
 // Dispatch one layer to an existing kernel, without changing trained weights.
 std::vector<std::uint8_t> run_layer(
     const std::string& mode, const snn::Layer& layer,
     const std::vector<float>& transposed, const std::vector<float>& spikes,
     snn::State& state) {
+  if (is_m2_control(mode)) {
+    return snn::step_sparse_rvv_fused_m2(layer, transposed, spikes, state, mode.back() - '0');
+  }
   if (mode == "dense") return snn::step(layer, spikes, state, snn::Execution::Dense);
   if (mode == "sparse") return snn::step(layer, spikes, state, snn::Execution::Sparse);
   if (mode == "rvv") return snn::step_rvv(layer, spikes, state);
@@ -301,7 +311,7 @@ void validate_mode(const std::string& mode) {
   if (mode != "dense" && mode != "sparse" && mode != "rvv" &&
       mode != "sparse_scalar_im" && mode != "dense_rvv_fused" &&
       mode != "sparse_rvv" && mode != "sparse_rvv_fused" &&
-      mode != "sparse_rvv_fused_acc2" && mode != "sparse_rvv_fused_acc4" && !is_temporal(mode)) {
+      mode != "sparse_rvv_fused_acc2" && mode != "sparse_rvv_fused_acc4" && !is_m2_control(mode) && !is_temporal(mode)) {
     throw std::invalid_argument("Unsupported mode: " + mode);
   }
   if (mode != "dense" && mode != "sparse" &&
@@ -337,7 +347,7 @@ int main(int argc, char** argv) {
         return mode == "sparse_scalar_im" || mode == "dense_rvv_fused" ||
                mode == "sparse_rvv" || mode == "sparse_rvv_fused" ||
                mode == "sparse_rvv_fused_acc2" ||
-               mode == "sparse_rvv_fused_acc4" || is_temporal(mode);
+               mode == "sparse_rvv_fused_acc4" || is_m2_control(mode) || is_temporal(mode);
       };
       if (!supports_input_major(first_mode) || !supports_input_major(second_mode)) {
         throw std::invalid_argument(
@@ -351,14 +361,14 @@ int main(int argc, char** argv) {
         (first_mode == "sparse_scalar_im" || first_mode == "dense_rvv_fused" ||
          first_mode == "sparse_rvv" || first_mode == "sparse_rvv_fused" ||
          first_mode == "sparse_rvv_fused_acc2" ||
-         first_mode == "sparse_rvv_fused_acc4" || is_temporal(first_mode))) {
+         first_mode == "sparse_rvv_fused_acc4" || is_m2_control(first_mode) || is_temporal(first_mode))) {
       work.first_input_major = snn::prepare_input_major_weights(work.first);
     }
     if (!work.stored_input_major &&
         (second_mode == "sparse_scalar_im" || second_mode == "dense_rvv_fused" ||
          second_mode == "sparse_rvv" || second_mode == "sparse_rvv_fused" ||
          second_mode == "sparse_rvv_fused_acc2" ||
-         second_mode == "sparse_rvv_fused_acc4" || is_temporal(second_mode))) {
+         second_mode == "sparse_rvv_fused_acc4" || is_m2_control(second_mode) || is_temporal(second_mode))) {
       work.second_input_major = snn::prepare_input_major_weights(work.second);
     }
 

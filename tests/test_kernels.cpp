@@ -59,6 +59,7 @@ void random_parity() {
       snn::State dense_fused_rvv_state(outputs);
       snn::State fused_rvv_state(outputs);
       snn::State acc2_rvv_state(outputs), acc4_rvv_state(outputs);
+      snn::State m2a1(outputs), m2a2(outputs), m2a4(outputs);
       const auto input_major = snn::prepare_input_major_weights(layer);
       std::vector<float> independent(outputs, 0.0F);
       const auto group1 = snn::group_adjacent_mean(layer, 1);
@@ -88,6 +89,16 @@ void random_parity() {
               layer, input_major, in, acc2_rvv_state, 2);
           const auto acc4 = snn::step_sparse_rvv_fused_multi(
               layer, input_major, in, acc4_rvv_state, 4);
+          // Compare equivalent LMUL1/2 kernels, including tail vector lengths.
+          require(snn::step_sparse_rvv_fused_m2(layer, input_major, in, m2a1, 1) == fused,
+                  "LMUL2 ACC1 spike mismatch");
+          require(snn::step_sparse_rvv_fused_m2(layer, input_major, in, m2a2, 2) == acc2,
+                  "LMUL2 ACC2 spike mismatch");
+          require(snn::step_sparse_rvv_fused_m2(layer, input_major, in, m2a4, 4) == acc4,
+                  "LMUL2 ACC4 spike mismatch");
+          require(m2a1.voltage == fused_rvv_state.voltage &&
+                  m2a2.voltage == acc2_rvv_state.voltage &&
+                  m2a4.voltage == acc4_rvv_state.voltage, "LMUL2 voltage mismatch");
           require(sr == expected, "Sparse RVV emitted different spikes");
           require(fused == expected, "Fused sparse RVV emitted different spikes");
           require(fused == sr, "Fused/unfused sparse RVV mismatch");

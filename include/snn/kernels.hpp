@@ -85,6 +85,11 @@ std::vector<std::uint8_t> step_sparse_rvv_fused_multi(
     const Layer& layer, const std::vector<float>& input_major_weights,
     const std::vector<float>& input_spikes, State& state, int accumulators);
 
+// Conventional single-timestep fused RVV with LMUL2, K=1,2,4.
+std::vector<std::uint8_t> step_sparse_rvv_fused_m2(
+    const Layer& layer, const std::vector<float>& weights,
+    const std::vector<float>& spikes, State& state, int accumulators);
+
 bool rvv_available();
 
 // Equivalent dense implementation when compiled with RVV support. On non-RVV
