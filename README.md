@@ -1,3 +1,61 @@
+# Exploiting Spatiotemporal Spike Locality for SNN Inference on RISC-V Vector Processors
+
+HiPEAC Student Challenge 2027 — Option C. Harishan Ramanan, Anshuman Nautiyal, Bodhi Bywater and Arun Subramaniyam, Imperial College London.
+
+This research prototype uses standard RVV instructions to coalesce repeated input spikes across time, share loaded weight vectors, and optionally retain neuron state across chronological LIF updates. It does not require a custom instruction or accelerator.
+
+## Research artifact
+
+- [Final A+B implementation (exact evaluated revision)](https://github.com/bodhibywater/HiPEAC-22/tree/15c4b2fe617ad745e8904466ef145ff079926b59)
+- [All 88 validated temporal runs: traces, raw statistics, configurations, compiler flags, disassembly and manifests](results/temporal_study/)
+- [Verified evaluation and methodological limitations](docs/temporal_evaluation.md)
+- [64-image performance and architectural counters](results/temporal_study/B_64/summary.csv)
+- [16-image full factorial data](results/temporal_study/B_16/summary.csv)
+- [Trace-derived temporal reuse](results/temporal_study/B_64/temporal_reuse.csv)
+- [Supplementary control implementation (pending local validation)](https://github.com/bodhibywater/HiPEAC-22/tree/research/submission-controls)
+
+The archived study reports 2.45× simulated speedup relative to the fastest tested conventional LMUL1 sparse RVV kernel, and 1.93× relative to the single-timestep LMUL2 window-driver control on the 16-image workload. All 88 runs passed exact reference-spike and prediction checking. These are simulated results on a single architecture and feedforward network, not physical-hardware measurements.
+
+## Reproduce the archived temporal study
+
+The evaluated binary was compiled from revision `15c4b2fe617ad745e8904466ef145ff079926b59` with GCC 13.3.0, RV64GCV, LP64D, -O3, -fno-fast-math. Use gem5 25.1.0.1 at `c8222cc67a399bfc01e8658dd14b30d5bfd634f9`, with RVV enabled, RISC-V libm5 built, QEMU RISC-V user-mode, and a RISC-V cross compiler. See the archived manifests, CMake caches and command JSON for exact provenance.
+
+From a clone of this repository containing main's archived results:
+
+```bash
+# Keep the archive reachable after checking out the evaluated code.
+git worktree add --detach ../hipeac-evaluated 15c4b2fe617ad745e8904466ef145ff079926b59
+ARCHIVE="$(pwd)/results/temporal_study"
+cd ../hipeac-evaluated
+export GEM5_ROOT="$HOME/gem5-sim"
+export GEM5_BIN="$GEM5_ROOT/build/RISCV/gem5.opt"
+cmake -S . -B build-riscv-m5 -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_CXX_COMPILER=riscv64-linux-gnu-g++ \
+  -DCMAKE_CXX_FLAGS="-march=rv64gcv -mabi=lp64d" \
+  -DCMAKE_EXE_LINKER_FLAGS="-static" \
+  -DSNN_GEM5=ON -DGEM5_ROOT="$GEM5_ROOT"
+python3 run_temporal_study.py --suite full \
+  --trace "$ARCHIVE/B_16/trace_im.bin" \
+  --out "$HOME/hipeac-reproduction/B_16" --fail-fast
+python3 run_temporal_study.py --suite custom \
+  --trace "$ARCHIVE/B_64/trace_im.bin" \
+  --modes sparse_rvv_fused sparse_rvv_fused_acc2 sparse_rvv_fused_acc4 \
+    sparse_rvv_temporal4_weights sparse_rvv_temporal4 \
+    sparse_rvv_tile4_m2_shared_reg sparse_rvv_tile8_m2_shared_mem \
+    sparse_rvv_tile8_m2_shared_reg \
+  --out "$HOME/hipeac-reproduction/B_64" --fail-fast
+```
+
+The commands are a reproduction recipe, not a claim of a fresh independent reproduction. Output directories must not already exist. Use the exact archived trace rather than regenerating a nominally equivalent one. The runner validates the RV64 binaries, QEMU correctness, full reference checks, workload checksums and model configuration. It extracts the first complete ROI statistics block; do not sum the exit dump. Setup and reference checking are excluded; allocations, activity preparation, state resets, both layers and classification are included.
+
+To reproduce A-only runs use revision `e0f26988bc5c50a5e83a75aaa5c66bf1e8ab12c1`, the archived study runner and the corresponding A_2/A_16 traces; see each manifest for the original command and environment.
+
+## Historical documentation
+
+The earlier MNIST integration instructions are preserved below for reference. They predate the final temporal implementation.
+
+---
+
 # End-to-end MNIST SNN integration
 
 Adds two new files and a CMake target without touching existing kernel implementations:
