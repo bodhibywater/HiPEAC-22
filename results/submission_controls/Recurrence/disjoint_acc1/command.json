@@ -1,0 +1,13 @@
+[
+  "/home/haris/gem5-sim/build/RISCV/gem5.opt",
+  "--outdir=/home/haris/hipeac-temporal-results/Recurrence/disjoint_acc1",
+  "/home/haris/HiPEAC-22/gem5/run_o3.py",
+  "--binary",
+  "/home/haris/HiPEAC-22/build-riscv-m5/snn_recurrence",
+  "--vlen",
+  "256",
+  "--",
+  "disjoint",
+  "acc1",
+  "8"
+]

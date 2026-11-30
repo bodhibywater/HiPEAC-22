@@ -1,0 +1,4 @@
+[ 66%] Built target snn_kernels
+[ 83%] Building CXX object CMakeFiles/snn_recurrence.dir/src/recurrence_bench.cpp.o
+[100%] Linking CXX executable snn_recurrence
+[100%] Built target snn_recurrence

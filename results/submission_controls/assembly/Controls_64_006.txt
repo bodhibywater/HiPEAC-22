@@ -1,0 +1,724 @@
+0000000000018dc6 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)>:
+   18dc6:	7155                	addi	sp,sp,-208
+   18dc8:	fce6                	sd	s9,120(sp)
+   18dca:	00198c97          	auipc	s9,0x198
+   18dce:	e5ecbc83          	ld	s9,-418(s9) # 1b0c28 <_GLOBAL_OFFSET_TABLE_+0x1b60>
+   18dd2:	e586                	sd	ra,200(sp)
+   18dd4:	e1a2                	sd	s0,192(sp)
+   18dd6:	fd26                	sd	s1,184(sp)
+   18dd8:	f94a                	sd	s2,176(sp)
+   18dda:	f54e                	sd	s3,168(sp)
+   18ddc:	f152                	sd	s4,160(sp)
+   18dde:	ed56                	sd	s5,152(sp)
+   18de0:	e95a                	sd	s6,144(sp)
+   18de2:	e55e                	sd	s7,136(sp)
+   18de4:	e162                	sd	s8,128(sp)
+   18de6:	f8ea                	sd	s10,112(sp)
+   18de8:	f4ee                	sd	s11,104(sp)
+   18dea:	aca2                	fsd	fs0,88(sp)
+   18dec:	a8a6                	fsd	fs1,80(sp)
+   18dee:	000cb803          	ld	a6,0(s9)
+   18df2:	e4c2                	sd	a6,72(sp)
+   18df4:	4801                	li	a6,0
+   18df6:	6c068363          	beqz	a3,194bc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x6f6>
+   18dfa:	8aba                	mv	s5,a4
+   18dfc:	893e                	mv	s2,a5
+   18dfe:	fff70793          	addi	a5,a4,-1
+   18e02:	470d                	li	a4,3
+   18e04:	6af76c63          	bltu	a4,a5,194bc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x6f6>
+   18e08:	619c                	ld	a5,0(a1)
+   18e0a:	84ae                	mv	s1,a1
+   18e0c:	6a078863          	beqz	a5,194bc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x6f6>
+   18e10:	6598                	ld	a4,8(a1)
+   18e12:	6a070563          	beqz	a4,194bc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x6f6>
+   18e16:	8c32                	mv	s8,a2
+   18e18:	02e7b633          	mulhu	a2,a5,a4
+   18e1c:	6a061063          	bnez	a2,194bc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x6f6>
+   18e20:	03573633          	mulhu	a2,a4,s5
+   18e24:	68061c63          	bnez	a2,194bc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x6f6>
+   18e28:	02e785b3          	mul	a1,a5,a4
+   18e2c:	6c90                	ld	a2,24(s1)
+   18e2e:	8a2a                	mv	s4,a0
+   18e30:	6888                	ld	a0,16(s1)
+   18e32:	4401                	li	s0,0
+   18e34:	8e09                	sub	a2,a2,a0
+   18e36:	40265513          	srai	a0,a2,0x2
+   18e3a:	68a59163          	bne	a1,a0,194bc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x6f6>
+   18e3e:	008c3583          	ld	a1,8(s8)
+   18e42:	000c3503          	ld	a0,0(s8)
+   18e46:	8d89                	sub	a1,a1,a0
+   18e48:	66b61a63          	bne	a2,a1,194bc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x6f6>
+   18e4c:	7890                	ld	a2,48(s1)
+   18e4e:	748c                	ld	a1,40(s1)
+   18e50:	8e0d                	sub	a2,a2,a1
+   18e52:	8609                	srai	a2,a2,0x2
+   18e54:	66c71463          	bne	a4,a2,194bc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x6f6>
+   18e58:	00893603          	ld	a2,8(s2)
+   18e5c:	00093583          	ld	a1,0(s2)
+   18e60:	8e0d                	sub	a2,a2,a1
+   18e62:	8609                	srai	a2,a2,0x2
+   18e64:	64c71c63          	bne	a4,a2,194bc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x6f6>
+   18e68:	0006bb03          	ld	s6,0(a3)
+   18e6c:	6698                	ld	a4,8(a3)
+   18e6e:	f402                	sd	zero,40(sp)
+   18e70:	f802                	sd	zero,48(sp)
+   18e72:	41670733          	sub	a4,a4,s6
+   18e76:	fc02                	sd	zero,56(sp)
+   18e78:	e082                	sd	zero,64(sp)
+   18e7a:	8709                	srai	a4,a4,0x2
+   18e7c:	6ae79b63          	bne	a5,a4,19532 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x76c>
+   18e80:	4705                	li	a4,1
+   18e82:	02ea8d63          	beq	s5,a4,18ebc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0xf6>
+   18e86:	6e90                	ld	a2,24(a3)
+   18e88:	7298                	ld	a4,32(a3)
+   18e8a:	8f11                	sub	a4,a4,a2
+   18e8c:	8709                	srai	a4,a4,0x2
+   18e8e:	6ae79263          	bne	a5,a4,19532 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x76c>
+   18e92:	f832                	sd	a2,48(sp)
+   18e94:	4709                	li	a4,2
+   18e96:	02ea8363          	beq	s5,a4,18ebc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0xf6>
+   18e9a:	7a90                	ld	a2,48(a3)
+   18e9c:	7e98                	ld	a4,56(a3)
+   18e9e:	8f11                	sub	a4,a4,a2
+   18ea0:	8709                	srai	a4,a4,0x2
+   18ea2:	68e79863          	bne	a5,a4,19532 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x76c>
+   18ea6:	fc32                	sd	a2,56(sp)
+   18ea8:	4711                	li	a4,4
+   18eaa:	00ea9963          	bne	s5,a4,18ebc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0xf6>
+   18eae:	66b0                	ld	a2,72(a3)
+   18eb0:	6ab8                	ld	a4,80(a3)
+   18eb2:	8f11                	sub	a4,a4,a2
+   18eb4:	8709                	srai	a4,a4,0x2
+   18eb6:	66e79e63          	bne	a5,a4,19532 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x76c>
+   18eba:	e0b2                	sd	a2,64(sp)
+   18ebc:	577d                	li	a4,-1
+   18ebe:	e802                	sd	zero,16(sp)
+   18ec0:	ec02                	sd	zero,24(sp)
+   18ec2:	f002                	sd	zero,32(sp)
+   18ec4:	8315                	srli	a4,a4,0x5
+   18ec6:	60f76f63          	bltu	a4,a5,194e4 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x71e>
+   18eca:	00479993          	slli	s3,a5,0x4
+   18ece:	854e                	mv	a0,s3
+   18ed0:	1e0120ef          	jal	2b0b0 <operator new(unsigned long)>
+   18ed4:	6094                	ld	a3,0(s1)
+   18ed6:	013507b3          	add	a5,a0,s3
+   18eda:	e82a                	sd	a0,16(sp)
+   18edc:	ec2a                	sd	a0,24(sp)
+   18ede:	f03e                	sd	a5,32(sp)
+   18ee0:	caa5                	beqz	a3,18f50 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x18a>
+   18ee2:	f0000453          	fmv.w.x	fs0,zero
+   18ee6:	4981                	li	s3,0
+   18ee8:	3c0b0963          	beqz	s6,192ba <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x4f4>
+   18eec:	00123797          	auipc	a5,0x123
+   18ef0:	6687a487          	flw	fs1,1640(a5) # 13c554 <_IO_stdin_used+0x4>
+   18ef4:	000b2787          	flw	fa5,0(s6)
+   18ef8:	00299713          	slli	a4,s3,0x2
+   18efc:	a087a7d3          	feq.s	a5,fa5,fs0
+   18f00:	28079c63          	bnez	a5,19198 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x3d2>
+   18f04:	a097a7d3          	feq.s	a5,fa5,fs1
+   18f08:	5e078a63          	beqz	a5,194fc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x736>
+   18f0c:	4b85                	li	s7,1
+   18f0e:	77c2                	ld	a5,48(sp)
+   18f10:	cb81                	beqz	a5,18f20 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x15a>
+   18f12:	97ba                	add	a5,a5,a4
+   18f14:	0007a787          	flw	fa5,0(a5)
+   18f18:	a087a7d3          	feq.s	a5,fa5,fs0
+   18f1c:	28078063          	beqz	a5,1919c <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x3d6>
+   18f20:	77e2                	ld	a5,56(sp)
+   18f22:	cb81                	beqz	a5,18f32 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x16c>
+   18f24:	97ba                	add	a5,a5,a4
+   18f26:	0007a787          	flw	fa5,0(a5)
+   18f2a:	a087a7d3          	feq.s	a5,fa5,fs0
+   18f2e:	28078b63          	beqz	a5,191c4 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x3fe>
+   18f32:	6786                	ld	a5,64(sp)
+   18f34:	cb81                	beqz	a5,18f44 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x17e>
+   18f36:	97ba                	add	a5,a5,a4
+   18f38:	0007a787          	flw	fa5,0(a5)
+   18f3c:	a087a7d3          	feq.s	a5,fa5,fs0
+   18f40:	22078863          	beqz	a5,19170 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x3aa>
+   18f44:	220b9e63          	bnez	s7,19180 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x3ba>
+   18f48:	0985                	addi	s3,s3,1
+   18f4a:	0b11                	addi	s6,s6,4
+   18f4c:	fad9e4e3          	bltu	s3,a3,18ef4 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x12e>
+   18f50:	0084b983          	ld	s3,8(s1)
+   18f54:	033a8b33          	mul	s6,s5,s3
+   18f58:	540b4663          	bltz	s6,194a4 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x6de>
+   18f5c:	000a3023          	sd	zero,0(s4)
+   18f60:	000a3423          	sd	zero,8(s4)
+   18f64:	000a3823          	sd	zero,16(s4)
+   18f68:	2e0b0463          	beqz	s6,19250 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x48a>
+   18f6c:	855a                	mv	a0,s6
+   18f6e:	142120ef          	jal	2b0b0 <operator new(unsigned long)>
+   18f72:	01650bb3          	add	s7,a0,s6
+   18f76:	00aa3023          	sd	a0,0(s4)
+   18f7a:	00050023          	sb	zero,0(a0)
+   18f7e:	017a3823          	sd	s7,16(s4)
+   18f82:	fffb0613          	addi	a2,s6,-1
+   18f86:	0505                	addi	a0,a0,1
+   18f88:	2a061f63          	bnez	a2,19246 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x480>
+   18f8c:	00aa3423          	sd	a0,8(s4)
+   18f90:	4885                	li	a7,1
+   18f92:	4309                	li	t1,2
+   18f94:	4e11                	li	t3,4
+   18f96:	18098e63          	beqz	s3,19132 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x36c>
+   18f9a:	6642                	ld	a2,16(sp)
+   18f9c:	6562                	ld	a0,24(sp)
+   18f9e:	408986b3          	sub	a3,s3,s0
+   18fa2:	0d16f6d7          	vsetvli	a3,a3,e32,m2,ta,ma
+   18fa6:	5e003557          	vmv.v.i	v10,0
+   18faa:	9ea0bd57          	vmv2r.v	v26,v10
+   18fae:	28c50563          	beq	a0,a2,19238 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x472>
+   18fb2:	000c3803          	ld	a6,0(s8)
+   18fb6:	9ea0b457          	vmv2r.v	v8,v10
+   18fba:	9ea0bf57          	vmv2r.v	v30,v10
+   18fbe:	9ea0be57          	vmv2r.v	v28,v10
+   18fc2:	621c                	ld	a5,0(a2)
+   18fc4:	4618                	lw	a4,8(a2)
+   18fc6:	02f987b3          	mul	a5,s3,a5
+   18fca:	00177593          	andi	a1,a4,1
+   18fce:	97a2                	add	a5,a5,s0
+   18fd0:	078a                	slli	a5,a5,0x2
+   18fd2:	97c2                	add	a5,a5,a6
+   18fd4:	0207ec07          	vle32.v	v24,(a5)
+   18fd8:	c199                	beqz	a1,18fde <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x218>
+   18fda:	03ac1d57          	vfadd.vv	v26,v26,v24
+   18fde:	00277793          	andi	a5,a4,2
+   18fe2:	c399                	beqz	a5,18fe8 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x222>
+   18fe4:	03cc1e57          	vfadd.vv	v28,v28,v24
+   18fe8:	00477793          	andi	a5,a4,4
+   18fec:	c399                	beqz	a5,18ff2 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x22c>
+   18fee:	03ec1f57          	vfadd.vv	v30,v30,v24
+   18ff2:	8b21                	andi	a4,a4,8
+   18ff4:	c319                	beqz	a4,18ffa <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x234>
+   18ff6:	028c1457          	vfadd.vv	v8,v8,v24
+   18ffa:	0641                	addi	a2,a2,16
+   18ffc:	fcc513e3          	bne	a0,a2,18fc2 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x1fc>
+   19000:	00093583          	ld	a1,0(s2)
+   19004:	7490                	ld	a2,40(s1)
+   19006:	0444a787          	flw	fa5,68(s1)
+   1900a:	0404a707          	flw	fa4,64(s1)
+   1900e:	000a3703          	ld	a4,0(s4)
+   19012:	00241793          	slli	a5,s0,0x2
+   19016:	95be                	add	a1,a1,a5
+   19018:	963e                	add	a2,a2,a5
+   1901a:	0205ec07          	vle32.v	v24,(a1)
+   1901e:	02066807          	vle32.v	v16,(a2)
+   19022:	93875c57          	vfmul.vf	v24,v24,fa4
+   19026:	5e003657          	vmv.v.i	v12,0
+   1902a:	038d1c57          	vfadd.vv	v24,v24,v26
+   1902e:	5e00b757          	vmv.v.i	v14,1
+   19032:	03881c57          	vfadd.vv	v24,v24,v16
+   19036:	7f87d057          	vmfge.vf	v0,v24,fa5
+   1903a:	5cc70d57          	vmerge.vvm	v26,v12,v14,v0
+   1903e:	0c807057          	vsetvli	zero,zero,e16,m1,ta,ma
+   19042:	9722                	add	a4,a4,s0
+   19044:	b3a03d57          	vnsrl.wi	v26,v26,0
+   19048:	0c707057          	vsetvli	zero,zero,e8,mf2,ta,ma
+   1904c:	b3a03d57          	vnsrl.wi	v26,v26,0
+   19050:	0d107057          	vsetvli	zero,zero,e32,m2,ta,ma
+   19054:	02070d27          	vse8.v	v26,(a4)
+   19058:	00093703          	ld	a4,0(s2)
+   1905c:	5d850c57          	vmerge.vvm	v24,v24,v10,v0
+   19060:	973e                	add	a4,a4,a5
+   19062:	02076c27          	vse32.v	v24,(a4)
+   19066:	0d1a8363          	beq	s5,a7,1912c <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x366>
+   1906a:	7490                	ld	a2,40(s1)
+   1906c:	00093583          	ld	a1,0(s2)
+   19070:	0444a787          	flw	fa5,68(s1)
+   19074:	0404a707          	flw	fa4,64(s1)
+   19078:	000a3703          	ld	a4,0(s4)
+   1907c:	963e                	add	a2,a2,a5
+   1907e:	02066d07          	vle32.v	v26,(a2)
+   19082:	95be                	add	a1,a1,a5
+   19084:	0205ec07          	vle32.v	v24,(a1)
+   19088:	00898533          	add	a0,s3,s0
+   1908c:	93875c57          	vfmul.vf	v24,v24,fa4
+   19090:	038e1c57          	vfadd.vv	v24,v24,v28
+   19094:	038d1c57          	vfadd.vv	v24,v24,v26
+   19098:	7f87d057          	vmfge.vf	v0,v24,fa5
+   1909c:	5cc70d57          	vmerge.vvm	v26,v12,v14,v0
+   190a0:	0c807057          	vsetvli	zero,zero,e16,m1,ta,ma
+   190a4:	972a                	add	a4,a4,a0
+   190a6:	b3a03d57          	vnsrl.wi	v26,v26,0
+   190aa:	0c707057          	vsetvli	zero,zero,e8,mf2,ta,ma
+   190ae:	b3a03d57          	vnsrl.wi	v26,v26,0
+   190b2:	0d107057          	vsetvli	zero,zero,e32,m2,ta,ma
+   190b6:	02070d27          	vse8.v	v26,(a4)
+   190ba:	00093703          	ld	a4,0(s2)
+   190be:	5d850c57          	vmerge.vvm	v24,v24,v10,v0
+   190c2:	973e                	add	a4,a4,a5
+   190c4:	02076c27          	vse32.v	v24,(a4)
+   190c8:	066a8263          	beq	s5,t1,1912c <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x366>
+   190cc:	7490                	ld	a2,40(s1)
+   190ce:	00093583          	ld	a1,0(s2)
+   190d2:	0444a787          	flw	fa5,68(s1)
+   190d6:	0404a707          	flw	fa4,64(s1)
+   190da:	000a3703          	ld	a4,0(s4)
+   190de:	963e                	add	a2,a2,a5
+   190e0:	02066d07          	vle32.v	v26,(a2)
+   190e4:	95be                	add	a1,a1,a5
+   190e6:	0205ec07          	vle32.v	v24,(a1)
+   190ea:	954e                	add	a0,a0,s3
+   190ec:	93875c57          	vfmul.vf	v24,v24,fa4
+   190f0:	038f1c57          	vfadd.vv	v24,v24,v30
+   190f4:	038d1c57          	vfadd.vv	v24,v24,v26
+   190f8:	7f87d057          	vmfge.vf	v0,v24,fa5
+   190fc:	5cc70d57          	vmerge.vvm	v26,v12,v14,v0
+   19100:	0c807057          	vsetvli	zero,zero,e16,m1,ta,ma
+   19104:	972a                	add	a4,a4,a0
+   19106:	b3a03d57          	vnsrl.wi	v26,v26,0
+   1910a:	0c707057          	vsetvli	zero,zero,e8,mf2,ta,ma
+   1910e:	b3a03d57          	vnsrl.wi	v26,v26,0
+   19112:	0d107057          	vsetvli	zero,zero,e32,m2,ta,ma
+   19116:	02070d27          	vse8.v	v26,(a4)
+   1911a:	00093703          	ld	a4,0(s2)
+   1911e:	5d850c57          	vmerge.vvm	v24,v24,v10,v0
+   19122:	973e                	add	a4,a4,a5
+   19124:	02076c27          	vse32.v	v24,(a4)
+   19128:	13ca8a63          	beq	s5,t3,1925c <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x496>
+   1912c:	9436                	add	s0,s0,a3
+   1912e:	e73466e3          	bltu	s0,s3,18f9a <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x1d4>
+   19132:	6542                	ld	a0,16(sp)
+   19134:	c509                	beqz	a0,1913e <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x378>
+   19136:	7582                	ld	a1,32(sp)
+   19138:	8d89                	sub	a1,a1,a0
+   1913a:	7410e0ef          	jal	2807a <operator delete(void*, unsigned long)>
+   1913e:	6726                	ld	a4,72(sp)
+   19140:	000cb783          	ld	a5,0(s9)
+   19144:	8fb9                	xor	a5,a5,a4
+   19146:	4701                	li	a4,0
+   19148:	38079a63          	bnez	a5,194dc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x716>
+   1914c:	60ae                	ld	ra,200(sp)
+   1914e:	640e                	ld	s0,192(sp)
+   19150:	74ea                	ld	s1,184(sp)
+   19152:	794a                	ld	s2,176(sp)
+   19154:	79aa                	ld	s3,168(sp)
+   19156:	6aea                	ld	s5,152(sp)
+   19158:	6b4a                	ld	s6,144(sp)
+   1915a:	6baa                	ld	s7,136(sp)
+   1915c:	6c0a                	ld	s8,128(sp)
+   1915e:	7ce6                	ld	s9,120(sp)
+   19160:	7d46                	ld	s10,112(sp)
+   19162:	7da6                	ld	s11,104(sp)
+   19164:	2466                	fld	fs0,88(sp)
+   19166:	24c6                	fld	fs1,80(sp)
+   19168:	8552                	mv	a0,s4
+   1916a:	7a0a                	ld	s4,160(sp)
+   1916c:	6169                	addi	sp,sp,208
+   1916e:	8082                	ret
+   19170:	20948753          	fmv.s	fa4,fs1
+   19174:	a0e7a7d3          	feq.s	a5,fa5,fa4
+   19178:	48078a63          	beqz	a5,1960c <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x846>
+   1917c:	008beb93          	ori	s7,s7,8
+   19180:	67e2                	ld	a5,24(sp)
+   19182:	7702                	ld	a4,32(sp)
+   19184:	06e78463          	beq	a5,a4,191ec <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x426>
+   19188:	01078713          	addi	a4,a5,16
+   1918c:	0137b023          	sd	s3,0(a5)
+   19190:	0177a423          	sw	s7,8(a5)
+   19194:	ec3a                	sd	a4,24(sp)
+   19196:	bb4d                	j	18f48 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x182>
+   19198:	4b81                	li	s7,0
+   1919a:	bb95                	j	18f0e <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x148>
+   1919c:	a097a7d3          	feq.s	a5,fa5,fs1
+   191a0:	20948753          	fmv.s	fa4,fs1
+   191a4:	3a078263          	beqz	a5,19548 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x782>
+   191a8:	77e2                	ld	a5,56(sp)
+   191aa:	002beb93          	ori	s7,s7,2
+   191ae:	d6079be3          	bnez	a5,18f24 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x15e>
+   191b2:	6786                	ld	a5,64(sp)
+   191b4:	d7f1                	beqz	a5,19180 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x3ba>
+   191b6:	97ba                	add	a5,a5,a4
+   191b8:	0007a787          	flw	fa5,0(a5)
+   191bc:	a087a7d3          	feq.s	a5,fa5,fs0
+   191c0:	dbd5                	beqz	a5,19174 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x3ae>
+   191c2:	bf7d                	j	19180 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x3ba>
+   191c4:	a097a7d3          	feq.s	a5,fa5,fs1
+   191c8:	20948753          	fmv.s	fa4,fs1
+   191cc:	40078363          	beqz	a5,195d2 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x80c>
+   191d0:	6786                	ld	a5,64(sp)
+   191d2:	004beb93          	ori	s7,s7,4
+   191d6:	d7cd                	beqz	a5,19180 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x3ba>
+   191d8:	97ba                	add	a5,a5,a4
+   191da:	0007a787          	flw	fa5,0(a5)
+   191de:	a087a7d3          	feq.s	a5,fa5,fs0
+   191e2:	dbc9                	beqz	a5,19174 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x3ae>
+   191e4:	67e2                	ld	a5,24(sp)
+   191e6:	7702                	ld	a4,32(sp)
+   191e8:	fae790e3          	bne	a5,a4,19188 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x3c2>
+   191ec:	6dc2                	ld	s11,16(sp)
+   191ee:	56fd                	li	a3,-1
+   191f0:	8295                	srli	a3,a3,0x5
+   191f2:	41b78d33          	sub	s10,a5,s11
+   191f6:	404d5713          	srai	a4,s10,0x4
+   191fa:	28d70963          	beq	a4,a3,1948c <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x6c6>
+   191fe:	1db78f63          	beq	a5,s11,193dc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x616>
+   19202:	00171793          	slli	a5,a4,0x1
+   19206:	1ce7ef63          	bltu	a5,a4,193e4 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x61e>
+   1920a:	4801                	li	a6,0
+   1920c:	4701                	li	a4,0
+   1920e:	22079263          	bnez	a5,19432 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x66c>
+   19212:	01a706b3          	add	a3,a4,s10
+   19216:	010d0793          	addi	a5,s10,16
+   1921a:	0176a423          	sw	s7,8(a3)
+   1921e:	0136b023          	sd	s3,0(a3)
+   19222:	00f70bb3          	add	s7,a4,a5
+   19226:	1fa04563          	bgtz	s10,19410 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x64a>
+   1922a:	1e0d9b63          	bnez	s11,19420 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x65a>
+   1922e:	6094                	ld	a3,0(s1)
+   19230:	e83a                	sd	a4,16(sp)
+   19232:	ec5e                	sd	s7,24(sp)
+   19234:	f042                	sd	a6,32(sp)
+   19236:	bb09                	j	18f48 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x182>
+   19238:	9ea0b457          	vmv2r.v	v8,v10
+   1923c:	9ea0bf57          	vmv2r.v	v30,v10
+   19240:	9ea0be57          	vmv2r.v	v28,v10
+   19244:	bb75                	j	19000 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x23a>
+   19246:	4581                	li	a1,0
+   19248:	6f2f00ef          	jal	10993a <memset>
+   1924c:	855e                	mv	a0,s7
+   1924e:	bb3d                	j	18f8c <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x1c6>
+   19250:	000a3023          	sd	zero,0(s4)
+   19254:	000a3823          	sd	zero,16(s4)
+   19258:	4501                	li	a0,0
+   1925a:	bb0d                	j	18f8c <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x1c6>
+   1925c:	00093583          	ld	a1,0(s2)
+   19260:	7490                	ld	a2,40(s1)
+   19262:	0444a787          	flw	fa5,68(s1)
+   19266:	0404a707          	flw	fa4,64(s1)
+   1926a:	000a3703          	ld	a4,0(s4)
+   1926e:	95be                	add	a1,a1,a5
+   19270:	963e                	add	a2,a2,a5
+   19272:	02066c07          	vle32.v	v24,(a2)
+   19276:	0205ed07          	vle32.v	v26,(a1)
+   1927a:	954e                	add	a0,a0,s3
+   1927c:	93a75d57          	vfmul.vf	v26,v26,fa4
+   19280:	03a41d57          	vfadd.vv	v26,v26,v8
+   19284:	03ac1d57          	vfadd.vv	v26,v26,v24
+   19288:	7fa7d057          	vmfge.vf	v0,v26,fa5
+   1928c:	5cc70657          	vmerge.vvm	v12,v12,v14,v0
+   19290:	0c807057          	vsetvli	zero,zero,e16,m1,ta,ma
+   19294:	972a                	add	a4,a4,a0
+   19296:	b2c03657          	vnsrl.wi	v12,v12,0
+   1929a:	0c707057          	vsetvli	zero,zero,e8,mf2,ta,ma
+   1929e:	b2c03c57          	vnsrl.wi	v24,v12,0
+   192a2:	0d107057          	vsetvli	zero,zero,e32,m2,ta,ma
+   192a6:	02070c27          	vse8.v	v24,(a4)
+   192aa:	00093703          	ld	a4,0(s2)
+   192ae:	5da50d57          	vmerge.vvm	v26,v26,v10,v0
+   192b2:	97ba                	add	a5,a5,a4
+   192b4:	0207ed27          	vse32.v	v26,(a5)
+   192b8:	bd95                	j	1912c <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x366>
+   192ba:	4981                	li	s3,0
+   192bc:	4b01                	li	s6,0
+   192be:	00123797          	auipc	a5,0x123
+   192c2:	2967a487          	flw	fs1,662(a5) # 13c554 <_IO_stdin_used+0x4>
+   192c6:	77c2                	ld	a5,48(sp)
+   192c8:	c799                	beqz	a5,192d6 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x510>
+   192ca:	97ce                	add	a5,a5,s3
+   192cc:	0007a787          	flw	fa5,0(a5)
+   192d0:	a087a7d3          	feq.s	a5,fa5,fs0
+   192d4:	cba5                	beqz	a5,19344 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x57e>
+   192d6:	77e2                	ld	a5,56(sp)
+   192d8:	4b81                	li	s7,0
+   192da:	c795                	beqz	a5,19306 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x540>
+   192dc:	97ce                	add	a5,a5,s3
+   192de:	0007a787          	flw	fa5,0(a5)
+   192e2:	a087a7d3          	feq.s	a5,fa5,fs0
+   192e6:	c3c9                	beqz	a5,19368 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x5a2>
+   192e8:	6786                	ld	a5,64(sp)
+   192ea:	c799                	beqz	a5,192f8 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x532>
+   192ec:	97ce                	add	a5,a5,s3
+   192ee:	0007a787          	flw	fa5,0(a5)
+   192f2:	a087a7d3          	feq.s	a5,fa5,fs0
+   192f6:	c38d                	beqz	a5,19318 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x552>
+   192f8:	1e0b9463          	bnez	s7,194e0 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x71a>
+   192fc:	0b05                	addi	s6,s6,1
+   192fe:	0991                	addi	s3,s3,4
+   19300:	fcdb63e3          	bltu	s6,a3,192c6 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x500>
+   19304:	b1b1                	j	18f50 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x18a>
+   19306:	6786                	ld	a5,64(sp)
+   19308:	dbf5                	beqz	a5,192fc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x536>
+   1930a:	97ce                	add	a5,a5,s3
+   1930c:	0007a787          	flw	fa5,0(a5)
+   19310:	a087a7d3          	feq.s	a5,fa5,fs0
+   19314:	f7e5                	bnez	a5,192fc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x536>
+   19316:	4b81                	li	s7,0
+   19318:	00123797          	auipc	a5,0x123
+   1931c:	23c7a707          	flw	fa4,572(a5) # 13c554 <_IO_stdin_used+0x4>
+   19320:	a0e7a7d3          	feq.s	a5,fa5,fa4
+   19324:	2e078463          	beqz	a5,1960c <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x846>
+   19328:	008beb93          	ori	s7,s7,8
+   1932c:	67e2                	ld	a5,24(sp)
+   1932e:	7702                	ld	a4,32(sp)
+   19330:	06f70063          	beq	a4,a5,19390 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x5ca>
+   19334:	01078713          	addi	a4,a5,16
+   19338:	0167b023          	sd	s6,0(a5)
+   1933c:	0177a423          	sw	s7,8(a5)
+   19340:	ec3a                	sd	a4,24(sp)
+   19342:	bf6d                	j	192fc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x536>
+   19344:	a097a7d3          	feq.s	a5,fa5,fs1
+   19348:	20948753          	fmv.s	fa4,fs1
+   1934c:	1e078e63          	beqz	a5,19548 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x782>
+   19350:	77e2                	ld	a5,56(sp)
+   19352:	4b89                	li	s7,2
+   19354:	f7c1                	bnez	a5,192dc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x516>
+   19356:	6786                	ld	a5,64(sp)
+   19358:	dbf1                	beqz	a5,1932c <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x566>
+   1935a:	97ce                	add	a5,a5,s3
+   1935c:	0007a787          	flw	fa5,0(a5)
+   19360:	a087a7d3          	feq.s	a5,fa5,fs0
+   19364:	dfd5                	beqz	a5,19320 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x55a>
+   19366:	b7d9                	j	1932c <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x566>
+   19368:	a097a7d3          	feq.s	a5,fa5,fs1
+   1936c:	20948753          	fmv.s	fa4,fs1
+   19370:	26078163          	beqz	a5,195d2 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x80c>
+   19374:	6786                	ld	a5,64(sp)
+   19376:	004beb93          	ori	s7,s7,4
+   1937a:	dbcd                	beqz	a5,1932c <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x566>
+   1937c:	97ce                	add	a5,a5,s3
+   1937e:	0007a787          	flw	fa5,0(a5)
+   19382:	a087a7d3          	feq.s	a5,fa5,fs0
+   19386:	dfc9                	beqz	a5,19320 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x55a>
+   19388:	67e2                	ld	a5,24(sp)
+   1938a:	7702                	ld	a4,32(sp)
+   1938c:	faf714e3          	bne	a4,a5,19334 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x56e>
+   19390:	6642                	ld	a2,16(sp)
+   19392:	57fd                	li	a5,-1
+   19394:	8395                	srli	a5,a5,0x5
+   19396:	40c70db3          	sub	s11,a4,a2
+   1939a:	e032                	sd	a2,0(sp)
+   1939c:	404dd693          	srai	a3,s11,0x4
+   193a0:	0ef68663          	beq	a3,a5,1948c <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x6c6>
+   193a4:	0ce60563          	beq	a2,a4,1946e <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x6a8>
+   193a8:	00169613          	slli	a2,a3,0x1
+   193ac:	0ad66863          	bltu	a2,a3,1945c <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x696>
+   193b0:	4d01                	li	s10,0
+   193b2:	4701                	li	a4,0
+   193b4:	e671                	bnez	a2,19480 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x6ba>
+   193b6:	01b707b3          	add	a5,a4,s11
+   193ba:	010d8693          	addi	a3,s11,16
+   193be:	0177a423          	sw	s7,8(a5)
+   193c2:	0167b023          	sd	s6,0(a5)
+   193c6:	00d70bb3          	add	s7,a4,a3
+   193ca:	07b04a63          	bgtz	s11,1943e <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x678>
+   193ce:	6782                	ld	a5,0(sp)
+   193d0:	efad                	bnez	a5,1944a <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x684>
+   193d2:	6094                	ld	a3,0(s1)
+   193d4:	e83a                	sd	a4,16(sp)
+   193d6:	ec5e                	sd	s7,24(sp)
+   193d8:	f06a                	sd	s10,32(sp)
+   193da:	b70d                	j	192fc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x536>
+   193dc:	00170793          	addi	a5,a4,1
+   193e0:	04e7f963          	bgeu	a5,a4,19432 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x66c>
+   193e4:	5785                	li	a5,-31
+   193e6:	8385                	srli	a5,a5,0x1
+   193e8:	e03e                	sd	a5,0(sp)
+   193ea:	853e                	mv	a0,a5
+   193ec:	4c5110ef          	jal	2b0b0 <operator new(unsigned long)>
+   193f0:	6782                	ld	a5,0(sp)
+   193f2:	872a                	mv	a4,a0
+   193f4:	01a706b3          	add	a3,a4,s10
+   193f8:	00f50833          	add	a6,a0,a5
+   193fc:	0176a423          	sw	s7,8(a3)
+   19400:	010d0793          	addi	a5,s10,16
+   19404:	0136b023          	sd	s3,0(a3)
+   19408:	00f70bb3          	add	s7,a4,a5
+   1940c:	e1a05fe3          	blez	s10,1922a <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x464>
+   19410:	853a                	mv	a0,a4
+   19412:	866a                	mv	a2,s10
+   19414:	85ee                	mv	a1,s11
+   19416:	e042                	sd	a6,0(sp)
+   19418:	3e4f00ef          	jal	1097fc <memmove>
+   1941c:	6802                	ld	a6,0(sp)
+   1941e:	872a                	mv	a4,a0
+   19420:	85ea                	mv	a1,s10
+   19422:	856e                	mv	a0,s11
+   19424:	e43a                	sd	a4,8(sp)
+   19426:	e042                	sd	a6,0(sp)
+   19428:	4530e0ef          	jal	2807a <operator delete(void*, unsigned long)>
+   1942c:	6722                	ld	a4,8(sp)
+   1942e:	6802                	ld	a6,0(sp)
+   19430:	bbfd                	j	1922e <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x468>
+   19432:	02f6e363          	bltu	a3,a5,19458 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x692>
+   19436:	0792                	slli	a5,a5,0x4
+   19438:	e03e                	sd	a5,0(sp)
+   1943a:	853e                	mv	a0,a5
+   1943c:	bf45                	j	193ec <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x626>
+   1943e:	6582                	ld	a1,0(sp)
+   19440:	853a                	mv	a0,a4
+   19442:	866e                	mv	a2,s11
+   19444:	3b8f00ef          	jal	1097fc <memmove>
+   19448:	872a                	mv	a4,a0
+   1944a:	6502                	ld	a0,0(sp)
+   1944c:	85ee                	mv	a1,s11
+   1944e:	e43a                	sd	a4,8(sp)
+   19450:	42b0e0ef          	jal	2807a <operator delete(void*, unsigned long)>
+   19454:	6722                	ld	a4,8(sp)
+   19456:	bfb5                	j	193d2 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x60c>
+   19458:	87b6                	mv	a5,a3
+   1945a:	bff1                	j	19436 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x670>
+   1945c:	5d05                	li	s10,-31
+   1945e:	001d5d13          	srli	s10,s10,0x1
+   19462:	856a                	mv	a0,s10
+   19464:	44d110ef          	jal	2b0b0 <operator new(unsigned long)>
+   19468:	872a                	mv	a4,a0
+   1946a:	9d2a                	add	s10,s10,a0
+   1946c:	b7a9                	j	193b6 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x5f0>
+   1946e:	00168d13          	addi	s10,a3,1
+   19472:	fedd65e3          	bltu	s10,a3,1945c <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x696>
+   19476:	01a7f363          	bgeu	a5,s10,1947c <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x6b6>
+   1947a:	8d3e                	mv	s10,a5
+   1947c:	0d12                	slli	s10,s10,0x4
+   1947e:	b7d5                	j	19462 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x69c>
+   19480:	00c7f363          	bgeu	a5,a2,19486 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x6c0>
+   19484:	863e                	mv	a2,a5
+   19486:	00461d13          	slli	s10,a2,0x4
+   1948a:	bfe1                	j	19462 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x69c>
+   1948c:	6726                	ld	a4,72(sp)
+   1948e:	000cb783          	ld	a5,0(s9)
+   19492:	8fb9                	xor	a5,a5,a4
+   19494:	4701                	li	a4,0
+   19496:	e3b9                	bnez	a5,194dc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x716>
+   19498:	00123517          	auipc	a0,0x123
+   1949c:	58050513          	addi	a0,a0,1408 # 13ca18 <__rseq_flags+0x4a0>
+   194a0:	41e290ef          	jal	428be <std::__throw_length_error(char const*)>
+   194a4:	6726                	ld	a4,72(sp)
+   194a6:	000cb783          	ld	a5,0(s9)
+   194aa:	8fb9                	xor	a5,a5,a4
+   194ac:	4701                	li	a4,0
+   194ae:	e79d                	bnez	a5,194dc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x716>
+   194b0:	00123517          	auipc	a0,0x123
+   194b4:	31850513          	addi	a0,a0,792 # 13c7c8 <__rseq_flags+0x250>
+   194b8:	406290ef          	jal	428be <std::__throw_length_error(char const*)>
+   194bc:	4541                	li	a0,16
+   194be:	2bf0f0ef          	jal	28f7c <__cxa_allocate_exception>
+   194c2:	00124597          	auipc	a1,0x124
+   194c6:	92658593          	addi	a1,a1,-1754 # 13cde8 <__rseq_flags+0x870>
+   194ca:	842a                	mv	s0,a0
+   194cc:	069130ef          	jal	2cd34 <std::invalid_argument::invalid_argument(char const*)>
+   194d0:	6726                	ld	a4,72(sp)
+   194d2:	000cb783          	ld	a5,0(s9)
+   194d6:	8fb9                	xor	a5,a5,a4
+   194d8:	4701                	li	a4,0
+   194da:	c7c5                	beqz	a5,19582 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x7bc>
+   194dc:	4b9fe0ef          	jal	118194 <__stack_chk_fail>
+   194e0:	4b89                	li	s7,2
+   194e2:	b5a9                	j	1932c <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x566>
+   194e4:	6726                	ld	a4,72(sp)
+   194e6:	000cb783          	ld	a5,0(s9)
+   194ea:	8fb9                	xor	a5,a5,a4
+   194ec:	4701                	li	a4,0
+   194ee:	f7fd                	bnez	a5,194dc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x716>
+   194f0:	00124517          	auipc	a0,0x124
+   194f4:	83050513          	addi	a0,a0,-2000 # 13cd20 <__rseq_flags+0x7a8>
+   194f8:	3c6290ef          	jal	428be <std::__throw_length_error(char const*)>
+   194fc:	4541                	li	a0,16
+   194fe:	27f0f0ef          	jal	28f7c <__cxa_allocate_exception>
+   19502:	00123597          	auipc	a1,0x123
+   19506:	74658593          	addi	a1,a1,1862 # 13cc48 <__rseq_flags+0x6d0>
+   1950a:	84aa                	mv	s1,a0
+   1950c:	029130ef          	jal	2cd34 <std::invalid_argument::invalid_argument(char const*)>
+   19510:	6726                	ld	a4,72(sp)
+   19512:	000cb783          	ld	a5,0(s9)
+   19516:	8fb9                	xor	a5,a5,a4
+   19518:	4701                	li	a4,0
+   1951a:	f3e9                	bnez	a5,194dc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x716>
+   1951c:	00196617          	auipc	a2,0x196
+   19520:	09c63603          	ld	a2,156(a2) # 1af5b8 <_GLOBAL_OFFSET_TABLE_+0x4f0>
+   19524:	0019a597          	auipc	a1,0x19a
+   19528:	91c5b583          	ld	a1,-1764(a1) # 1b2e40 <_GLOBAL_OFFSET_TABLE_+0x3d78>
+   1952c:	8526                	mv	a0,s1
+   1952e:	259110ef          	jal	2af86 <__cxa_throw>
+   19532:	4541                	li	a0,16
+   19534:	2490f0ef          	jal	28f7c <__cxa_allocate_exception>
+   19538:	00124597          	auipc	a1,0x124
+   1953c:	8e058593          	addi	a1,a1,-1824 # 13ce18 <__rseq_flags+0x8a0>
+   19540:	842a                	mv	s0,a0
+   19542:	7f2130ef          	jal	2cd34 <std::invalid_argument::invalid_argument(char const*)>
+   19546:	b769                	j	194d0 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x70a>
+   19548:	4541                	li	a0,16
+   1954a:	2330f0ef          	jal	28f7c <__cxa_allocate_exception>
+   1954e:	00123597          	auipc	a1,0x123
+   19552:	6fa58593          	addi	a1,a1,1786 # 13cc48 <__rseq_flags+0x6d0>
+   19556:	84aa                	mv	s1,a0
+   19558:	7dc130ef          	jal	2cd34 <std::invalid_argument::invalid_argument(char const*)>
+   1955c:	6726                	ld	a4,72(sp)
+   1955e:	000cb783          	ld	a5,0(s9)
+   19562:	8fb9                	xor	a5,a5,a4
+   19564:	4701                	li	a4,0
+   19566:	fbbd                	bnez	a5,194dc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x716>
+   19568:	00196617          	auipc	a2,0x196
+   1956c:	05063603          	ld	a2,80(a2) # 1af5b8 <_GLOBAL_OFFSET_TABLE_+0x4f0>
+   19570:	0019a597          	auipc	a1,0x19a
+   19574:	8d05b583          	ld	a1,-1840(a1) # 1b2e40 <_GLOBAL_OFFSET_TABLE_+0x3d78>
+   19578:	8526                	mv	a0,s1
+   1957a:	20d110ef          	jal	2af86 <__cxa_throw>
+   1957e:	842a                	mv	s0,a0
+   19580:	a835                	j	195bc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x7f6>
+   19582:	00196617          	auipc	a2,0x196
+   19586:	03663603          	ld	a2,54(a2) # 1af5b8 <_GLOBAL_OFFSET_TABLE_+0x4f0>
+   1958a:	0019a597          	auipc	a1,0x19a
+   1958e:	8b65b583          	ld	a1,-1866(a1) # 1b2e40 <_GLOBAL_OFFSET_TABLE_+0x3d78>
+   19592:	8522                	mv	a0,s0
+   19594:	1f3110ef          	jal	2af86 <__cxa_throw>
+   19598:	87aa                	mv	a5,a0
+   1959a:	8522                	mv	a0,s0
+   1959c:	843e                	mv	s0,a5
+   1959e:	2490f0ef          	jal	28fe6 <__cxa_free_exception>
+   195a2:	6726                	ld	a4,72(sp)
+   195a4:	000cb783          	ld	a5,0(s9)
+   195a8:	8fb9                	xor	a5,a5,a4
+   195aa:	4701                	li	a4,0
+   195ac:	fb85                	bnez	a5,194dc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x716>
+   195ae:	8522                	mv	a0,s0
+   195b0:	61dc60ef          	jal	e03cc <_Unwind_Resume>
+   195b4:	842a                	mv	s0,a0
+   195b6:	8526                	mv	a0,s1
+   195b8:	22f0f0ef          	jal	28fe6 <__cxa_free_exception>
+   195bc:	0808                	addi	a0,sp,16
+   195be:	eb8fe0ef          	jal	17c76 <std::vector<snn::(anonymous namespace)::Event, std::allocator<snn::(anonymous namespace)::Event> >::~vector()>
+   195c2:	6726                	ld	a4,72(sp)
+   195c4:	000cb783          	ld	a5,0(s9)
+   195c8:	8fb9                	xor	a5,a5,a4
+   195ca:	4701                	li	a4,0
+   195cc:	d3ed                	beqz	a5,195ae <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x7e8>
+   195ce:	b739                	j	194dc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x716>
+   195d0:	b7e1                	j	19598 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x7d2>
+   195d2:	4541                	li	a0,16
+   195d4:	1a90f0ef          	jal	28f7c <__cxa_allocate_exception>
+   195d8:	00123597          	auipc	a1,0x123
+   195dc:	67058593          	addi	a1,a1,1648 # 13cc48 <__rseq_flags+0x6d0>
+   195e0:	84aa                	mv	s1,a0
+   195e2:	752130ef          	jal	2cd34 <std::invalid_argument::invalid_argument(char const*)>
+   195e6:	6726                	ld	a4,72(sp)
+   195e8:	000cb783          	ld	a5,0(s9)
+   195ec:	8fb9                	xor	a5,a5,a4
+   195ee:	4701                	li	a4,0
+   195f0:	ee0796e3          	bnez	a5,194dc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x716>
+   195f4:	00196617          	auipc	a2,0x196
+   195f8:	fc463603          	ld	a2,-60(a2) # 1af5b8 <_GLOBAL_OFFSET_TABLE_+0x4f0>
+   195fc:	0019a597          	auipc	a1,0x19a
+   19600:	8445b583          	ld	a1,-1980(a1) # 1b2e40 <_GLOBAL_OFFSET_TABLE_+0x3d78>
+   19604:	8526                	mv	a0,s1
+   19606:	181110ef          	jal	2af86 <__cxa_throw>
+   1960a:	b76d                	j	195b4 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x7ee>
+   1960c:	4541                	li	a0,16
+   1960e:	16f0f0ef          	jal	28f7c <__cxa_allocate_exception>
+   19612:	00123597          	auipc	a1,0x123
+   19616:	63658593          	addi	a1,a1,1590 # 13cc48 <__rseq_flags+0x6d0>
+   1961a:	84aa                	mv	s1,a0
+   1961c:	718130ef          	jal	2cd34 <std::invalid_argument::invalid_argument(char const*)>
+   19620:	6726                	ld	a4,72(sp)
+   19622:	000cb783          	ld	a5,0(s9)
+   19626:	8fb9                	xor	a5,a5,a4
+   19628:	4701                	li	a4,0
+   1962a:	ea0799e3          	bnez	a5,194dc <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x716>
+   1962e:	00196617          	auipc	a2,0x196
+   19632:	f8a63603          	ld	a2,-118(a2) # 1af5b8 <_GLOBAL_OFFSET_TABLE_+0x4f0>
+   19636:	0019a597          	auipc	a1,0x19a
+   1963a:	80a5b583          	ld	a1,-2038(a1) # 1b2e40 <_GLOBAL_OFFSET_TABLE_+0x3d78>
+   1963e:	8526                	mv	a0,s1
+   19640:	147110ef          	jal	2af86 <__cxa_throw>
+   19644:	bf85                	j	195b4 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x7ee>
+   19646:	b7bd                	j	195b4 <std::vector<unsigned char, std::allocator<unsigned char> > snn::(anonymous namespace)::tile_impl<snn::(anonymous namespace)::M2, 4ul, true, false>(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&)+0x7ee>

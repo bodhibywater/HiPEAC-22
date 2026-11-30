@@ -1,0 +1,1314 @@
+0000000000015d70 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)>:
+   15d70:	7155                	addi	sp,sp,-208
+   15d72:	e1a2                	sd	s0,192(sp)
+   15d74:	0019a417          	auipc	s0,0x19a
+   15d78:	eb443403          	ld	s0,-332(s0) # 1afc28 <_GLOBAL_OFFSET_TABLE_+0x1b60>
+   15d7c:	fd26                	sd	s1,184(sp)
+   15d7e:	f54e                	sd	s3,168(sp)
+   15d80:	f152                	sd	s4,160(sp)
+   15d82:	ed56                	sd	s5,152(sp)
+   15d84:	e55e                	sd	s7,136(sp)
+   15d86:	e586                	sd	ra,200(sp)
+   15d88:	f94a                	sd	s2,176(sp)
+   15d8a:	e95a                	sd	s6,144(sp)
+   15d8c:	e162                	sd	s8,128(sp)
+   15d8e:	fce6                	sd	s9,120(sp)
+   15d90:	f8ea                	sd	s10,112(sp)
+   15d92:	f4ee                	sd	s11,104(sp)
+   15d94:	aca2                	fsd	fs0,88(sp)
+   15d96:	a8a6                	fsd	fs1,80(sp)
+   15d98:	00043883          	ld	a7,0(s0)
+   15d9c:	e4c6                	sd	a7,72(sp)
+   15d9e:	4881                	li	a7,0
+   15da0:	8aaa                	mv	s5,a0
+   15da2:	84ae                	mv	s1,a1
+   15da4:	8bb2                	mv	s7,a2
+   15da6:	89ba                	mv	s3,a4
+   15da8:	8a3e                	mv	s4,a5
+   15daa:	40080e63          	beqz	a6,161c6 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x456>
+   15dae:	74068be3          	beqz	a3,16d04 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf94>
+   15db2:	fff70793          	addi	a5,a4,-1
+   15db6:	470d                	li	a4,3
+   15db8:	74f766e3          	bltu	a4,a5,16d04 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf94>
+   15dbc:	6188                	ld	a0,0(a1)
+   15dbe:	740503e3          	beqz	a0,16d04 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf94>
+   15dc2:	659c                	ld	a5,8(a1)
+   15dc4:	740780e3          	beqz	a5,16d04 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf94>
+   15dc8:	02f53733          	mulhu	a4,a0,a5
+   15dcc:	72071ce3          	bnez	a4,16d04 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf94>
+   15dd0:	02f9b733          	mulhu	a4,s3,a5
+   15dd4:	720718e3          	bnez	a4,16d04 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf94>
+   15dd8:	02f50633          	mul	a2,a0,a5
+   15ddc:	6d98                	ld	a4,24(a1)
+   15dde:	698c                	ld	a1,16(a1)
+   15de0:	4401                	li	s0,0
+   15de2:	8f0d                	sub	a4,a4,a1
+   15de4:	40275593          	srai	a1,a4,0x2
+   15de8:	70c59ee3          	bne	a1,a2,16d04 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf94>
+   15dec:	008bb603          	ld	a2,8(s7)
+   15df0:	000bb583          	ld	a1,0(s7)
+   15df4:	8e0d                	sub	a2,a2,a1
+   15df6:	70c717e3          	bne	a4,a2,16d04 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf94>
+   15dfa:	7898                	ld	a4,48(s1)
+   15dfc:	7490                	ld	a2,40(s1)
+   15dfe:	8f11                	sub	a4,a4,a2
+   15e00:	8709                	srai	a4,a4,0x2
+   15e02:	70e791e3          	bne	a5,a4,16d04 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf94>
+   15e06:	008a3583          	ld	a1,8(s4)
+   15e0a:	000a3803          	ld	a6,0(s4)
+   15e0e:	8736                	mv	a4,a3
+   15e10:	4601                	li	a2,0
+   15e12:	410585b3          	sub	a1,a1,a6
+   15e16:	8589                	srai	a1,a1,0x2
+   15e18:	6eb796e3          	bne	a5,a1,16d04 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf94>
+   15e1c:	671c                	ld	a5,8(a4)
+   15e1e:	630c                	ld	a1,0(a4)
+   15e20:	8f8d                	sub	a5,a5,a1
+   15e22:	8789                	srai	a5,a5,0x2
+   15e24:	72f51ae3          	bne	a0,a5,16d58 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xfe8>
+   15e28:	0605                	addi	a2,a2,1
+   15e2a:	0761                	addi	a4,a4,24
+   15e2c:	ff3668e3          	bltu	a2,s3,15e1c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xac>
+   15e30:	4785                	li	a5,1
+   15e32:	0006bd03          	ld	s10,0(a3)
+   15e36:	0ef987e3          	beq	s3,a5,16724 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x9b4>
+   15e3a:	4789                	li	a5,2
+   15e3c:	0186bd83          	ld	s11,24(a3)
+   15e40:	2ef989e3          	beq	s3,a5,16932 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbc2>
+   15e44:	4791                	li	a5,4
+   15e46:	0306bc03          	ld	s8,48(a3)
+   15e4a:	4c81                	li	s9,0
+   15e4c:	02f984e3          	beq	s3,a5,16674 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x904>
+   15e50:	57fd                	li	a5,-1
+   15e52:	f802                	sd	zero,48(sp)
+   15e54:	fc02                	sd	zero,56(sp)
+   15e56:	e082                	sd	zero,64(sp)
+   15e58:	8395                	srli	a5,a5,0x5
+   15e5a:	58a7e6e3          	bltu	a5,a0,16be6 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xe76>
+   15e5e:	00451913          	slli	s2,a0,0x4
+   15e62:	854a                	mv	a0,s2
+   15e64:	674140ef          	jal	2a4d8 <operator new(unsigned long)>
+   15e68:	6094                	ld	a3,0(s1)
+   15e6a:	992a                	add	s2,s2,a0
+   15e6c:	f82a                	sd	a0,48(sp)
+   15e6e:	fc2a                	sd	a0,56(sp)
+   15e70:	e0ca                	sd	s2,64(sp)
+   15e72:	12068263          	beqz	a3,15f96 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x226>
+   15e76:	f00004d3          	fmv.w.x	fs1,zero
+   15e7a:	100d8de3          	beqz	s11,16794 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xa24>
+   15e7e:	4901                	li	s2,0
+   15e80:	4b01                	li	s6,0
+   15e82:	00126797          	auipc	a5,0x126
+   15e86:	b027a407          	flw	fs0,-1278(a5) # 13b984 <_IO_stdin_used+0x4>
+   15e8a:	a0a9                	j	15ed4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x164>
+   15e8c:	a08727d3          	feq.s	a5,fa4,fs0
+   15e90:	2c0785e3          	beqz	a5,1695a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbea>
+   15e94:	a09627d3          	feq.s	a5,fa2,fs1
+   15e98:	74079463          	bnez	a5,165e0 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x870>
+   15e9c:	a08627d3          	feq.s	a5,fa2,fs0
+   15ea0:	2a078de3          	beqz	a5,1695a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbea>
+   15ea4:	a096a7d3          	feq.s	a5,fa3,fs1
+   15ea8:	70078c63          	beqz	a5,165c0 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x850>
+   15eac:	a087a7d3          	feq.s	a5,fa5,fs0
+   15eb0:	0067e793          	ori	a5,a5,6
+   15eb4:	e43e                	sd	a5,8(sp)
+   15eb6:	77e2                	ld	a5,56(sp)
+   15eb8:	6706                	ld	a4,64(sp)
+   15eba:	08e78263          	beq	a5,a4,15f3e <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x1ce>
+   15ebe:	6622                	ld	a2,8(sp)
+   15ec0:	01078713          	addi	a4,a5,16
+   15ec4:	0167b023          	sd	s6,0(a5)
+   15ec8:	c790                	sw	a2,8(a5)
+   15eca:	fc3a                	sd	a4,56(sp)
+   15ecc:	0b05                	addi	s6,s6,1
+   15ece:	0911                	addi	s2,s2,4
+   15ed0:	0cdb7363          	bgeu	s6,a3,15f96 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x226>
+   15ed4:	012d0733          	add	a4,s10,s2
+   15ed8:	012d87b3          	add	a5,s11,s2
+   15edc:	00072787          	flw	fa5,0(a4)
+   15ee0:	0007a707          	flw	fa4,0(a5)
+   15ee4:	720c0163          	beqz	s8,16606 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x896>
+   15ee8:	012c07b3          	add	a5,s8,s2
+   15eec:	0007a607          	flw	fa2,0(a5)
+   15ef0:	f00006d3          	fmv.w.x	fa3,zero
+   15ef4:	000c8663          	beqz	s9,15f00 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x190>
+   15ef8:	012c87b3          	add	a5,s9,s2
+   15efc:	0007a687          	flw	fa3,0(a5)
+   15f00:	a097a7d3          	feq.s	a5,fa5,fs1
+   15f04:	e789                	bnez	a5,15f0e <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x19e>
+   15f06:	a087a7d3          	feq.s	a5,fa5,fs0
+   15f0a:	240788e3          	beqz	a5,1695a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbea>
+   15f0e:	a09727d3          	feq.s	a5,fa4,fs1
+   15f12:	dfad                	beqz	a5,15e8c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x11c>
+   15f14:	a09627d3          	feq.s	a5,fa2,fs1
+   15f18:	70079863          	bnez	a5,16628 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x8b8>
+   15f1c:	a08627d3          	feq.s	a5,fa2,fs0
+   15f20:	22078de3          	beqz	a5,1695a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbea>
+   15f24:	a096a7d3          	feq.s	a5,fa3,fs1
+   15f28:	68078c63          	beqz	a5,165c0 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x850>
+   15f2c:	a087a7d3          	feq.s	a5,fa5,fs0
+   15f30:	6706                	ld	a4,64(sp)
+   15f32:	0047e793          	ori	a5,a5,4
+   15f36:	e43e                	sd	a5,8(sp)
+   15f38:	77e2                	ld	a5,56(sp)
+   15f3a:	f8e792e3          	bne	a5,a4,15ebe <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x14e>
+   15f3e:	7742                	ld	a4,48(sp)
+   15f40:	56fd                	li	a3,-1
+   15f42:	8295                	srli	a3,a3,0x5
+   15f44:	e83a                	sd	a4,16(sp)
+   15f46:	40e78733          	sub	a4,a5,a4
+   15f4a:	ec3a                	sd	a4,24(sp)
+   15f4c:	8711                	srai	a4,a4,0x4
+   15f4e:	4ed70ae3          	beq	a4,a3,16c42 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xed2>
+   15f52:	6642                	ld	a2,16(sp)
+   15f54:	38c787e3          	beq	a5,a2,16ae2 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xd72>
+   15f58:	00171793          	slli	a5,a4,0x1
+   15f5c:	38e7e7e3          	bltu	a5,a4,16aea <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xd7a>
+   15f60:	4801                	li	a6,0
+   15f62:	4701                	li	a4,0
+   15f64:	3c0795e3          	bnez	a5,16b2e <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xdbe>
+   15f68:	6662                	ld	a2,24(sp)
+   15f6a:	65a2                	ld	a1,8(sp)
+   15f6c:	00c706b3          	add	a3,a4,a2
+   15f70:	01060793          	addi	a5,a2,16
+   15f74:	0166b023          	sd	s6,0(a3)
+   15f78:	c68c                	sw	a1,8(a3)
+   15f7a:	97ba                	add	a5,a5,a4
+   15f7c:	28c04be3          	bgtz	a2,16a12 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xca2>
+   15f80:	66c2                	ld	a3,16(sp)
+   15f82:	2a0691e3          	bnez	a3,16a24 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xcb4>
+   15f86:	6094                	ld	a3,0(s1)
+   15f88:	f83a                	sd	a4,48(sp)
+   15f8a:	fc3e                	sd	a5,56(sp)
+   15f8c:	e0c2                	sd	a6,64(sp)
+   15f8e:	0b05                	addi	s6,s6,1
+   15f90:	0911                	addi	s2,s2,4
+   15f92:	f4db61e3          	bltu	s6,a3,15ed4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x164>
+   15f96:	0084b903          	ld	s2,8(s1)
+   15f9a:	03298b33          	mul	s6,s3,s2
+   15f9e:	420b45e3          	bltz	s6,16bc8 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xe58>
+   15fa2:	000ab023          	sd	zero,0(s5)
+   15fa6:	000ab423          	sd	zero,8(s5)
+   15faa:	000ab823          	sd	zero,16(s5)
+   15fae:	760b0563          	beqz	s6,16718 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x9a8>
+   15fb2:	855a                	mv	a0,s6
+   15fb4:	524140ef          	jal	2a4d8 <operator new(unsigned long)>
+   15fb8:	01650c33          	add	s8,a0,s6
+   15fbc:	00aab023          	sd	a0,0(s5)
+   15fc0:	00050023          	sb	zero,0(a0)
+   15fc4:	018ab823          	sd	s8,16(s5)
+   15fc8:	fffb0613          	addi	a2,s6,-1
+   15fcc:	0505                	addi	a0,a0,1
+   15fce:	68061b63          	bnez	a2,16664 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x8f4>
+   15fd2:	00aab423          	sd	a0,8(s5)
+   15fd6:	1a090663          	beqz	s2,16182 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x412>
+   15fda:	78c2                	ld	a7,48(sp)
+   15fdc:	7862                	ld	a6,56(sp)
+   15fde:	4305                	li	t1,1
+   15fe0:	4e09                	li	t3,2
+   15fe2:	4e91                	li	t4,4
+   15fe4:	408906b3          	sub	a3,s2,s0
+   15fe8:	0d06f6d7          	vsetvli	a3,a3,e32,m1,ta,ma
+   15fec:	5e003ed7          	vmv.v.i	v29,0
+   15ff0:	9fd03cd7          	vmv1r.v	v25,v29
+   15ff4:	65088463          	beq	a7,a6,1663c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x8cc>
+   15ff8:	000bb603          	ld	a2,0(s7)
+   15ffc:	85c6                	mv	a1,a7
+   15ffe:	9fd03e57          	vmv1r.v	v28,v29
+   16002:	9fd03dd7          	vmv1r.v	v27,v29
+   16006:	9fd03d57          	vmv1r.v	v26,v29
+   1600a:	619c                	ld	a5,0(a1)
+   1600c:	4598                	lw	a4,8(a1)
+   1600e:	02f907b3          	mul	a5,s2,a5
+   16012:	00177513          	andi	a0,a4,1
+   16016:	97a2                	add	a5,a5,s0
+   16018:	078a                	slli	a5,a5,0x2
+   1601a:	97b2                	add	a5,a5,a2
+   1601c:	0207ec07          	vle32.v	v24,(a5)
+   16020:	c119                	beqz	a0,16026 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x2b6>
+   16022:	039c1cd7          	vfadd.vv	v25,v25,v24
+   16026:	00277793          	andi	a5,a4,2
+   1602a:	c399                	beqz	a5,16030 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x2c0>
+   1602c:	03ac1d57          	vfadd.vv	v26,v26,v24
+   16030:	00477793          	andi	a5,a4,4
+   16034:	c399                	beqz	a5,1603a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x2ca>
+   16036:	03bc1dd7          	vfadd.vv	v27,v27,v24
+   1603a:	8b21                	andi	a4,a4,8
+   1603c:	c319                	beqz	a4,16042 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x2d2>
+   1603e:	03cc1e57          	vfadd.vv	v28,v28,v24
+   16042:	05c1                	addi	a1,a1,16
+   16044:	fcb813e3          	bne	a6,a1,1600a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x29a>
+   16048:	000a3583          	ld	a1,0(s4)
+   1604c:	7490                	ld	a2,40(s1)
+   1604e:	0444a787          	flw	fa5,68(s1)
+   16052:	0404a707          	flw	fa4,64(s1)
+   16056:	000ab783          	ld	a5,0(s5)
+   1605a:	00241713          	slli	a4,s0,0x2
+   1605e:	95ba                	add	a1,a1,a4
+   16060:	963a                	add	a2,a2,a4
+   16062:	0205ec07          	vle32.v	v24,(a1)
+   16066:	02066407          	vle32.v	v8,(a2)
+   1606a:	93875c57          	vfmul.vf	v24,v24,fa4
+   1606e:	5e003f57          	vmv.v.i	v30,0
+   16072:	038c9c57          	vfadd.vv	v24,v24,v25
+   16076:	5e00bfd7          	vmv.v.i	v31,1
+   1607a:	03841c57          	vfadd.vv	v24,v24,v8
+   1607e:	7f87d057          	vmfge.vf	v0,v24,fa5
+   16082:	5def8cd7          	vmerge.vvm	v25,v30,v31,v0
+   16086:	0cf07057          	vsetvli	zero,zero,e16,mf2,ta,ma
+   1608a:	97a2                	add	a5,a5,s0
+   1608c:	b3903cd7          	vnsrl.wi	v25,v25,0
+   16090:	0c607057          	vsetvli	zero,zero,e8,mf4,ta,ma
+   16094:	b3903cd7          	vnsrl.wi	v25,v25,0
+   16098:	0d007057          	vsetvli	zero,zero,e32,m1,ta,ma
+   1609c:	02078ca7          	vse8.v	v25,(a5)
+   160a0:	5d8e8c57          	vmerge.vvm	v24,v24,v29,v0
+   160a4:	0c698763          	beq	s3,t1,16172 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x402>
+   160a8:	0444a787          	flw	fa5,68(s1)
+   160ac:	0404a707          	flw	fa4,64(s1)
+   160b0:	000ab783          	ld	a5,0(s5)
+   160b4:	00890633          	add	a2,s2,s0
+   160b8:	93875c57          	vfmul.vf	v24,v24,fa4
+   160bc:	038d1c57          	vfadd.vv	v24,v24,v26
+   160c0:	03841c57          	vfadd.vv	v24,v24,v8
+   160c4:	7f87d057          	vmfge.vf	v0,v24,fa5
+   160c8:	5def8cd7          	vmerge.vvm	v25,v30,v31,v0
+   160cc:	0cf07057          	vsetvli	zero,zero,e16,mf2,ta,ma
+   160d0:	97b2                	add	a5,a5,a2
+   160d2:	b3903cd7          	vnsrl.wi	v25,v25,0
+   160d6:	0c607057          	vsetvli	zero,zero,e8,mf4,ta,ma
+   160da:	b3903cd7          	vnsrl.wi	v25,v25,0
+   160de:	0d007057          	vsetvli	zero,zero,e32,m1,ta,ma
+   160e2:	02078ca7          	vse8.v	v25,(a5)
+   160e6:	5d8e8c57          	vmerge.vvm	v24,v24,v29,v0
+   160ea:	09c98463          	beq	s3,t3,16172 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x402>
+   160ee:	0444a787          	flw	fa5,68(s1)
+   160f2:	0404a707          	flw	fa4,64(s1)
+   160f6:	000ab783          	ld	a5,0(s5)
+   160fa:	964a                	add	a2,a2,s2
+   160fc:	93875c57          	vfmul.vf	v24,v24,fa4
+   16100:	038d9c57          	vfadd.vv	v24,v24,v27
+   16104:	03841c57          	vfadd.vv	v24,v24,v8
+   16108:	7f87d057          	vmfge.vf	v0,v24,fa5
+   1610c:	5def8cd7          	vmerge.vvm	v25,v30,v31,v0
+   16110:	0cf07057          	vsetvli	zero,zero,e16,mf2,ta,ma
+   16114:	97b2                	add	a5,a5,a2
+   16116:	b3903cd7          	vnsrl.wi	v25,v25,0
+   1611a:	0c607057          	vsetvli	zero,zero,e8,mf4,ta,ma
+   1611e:	b3903cd7          	vnsrl.wi	v25,v25,0
+   16122:	0d007057          	vsetvli	zero,zero,e32,m1,ta,ma
+   16126:	02078ca7          	vse8.v	v25,(a5)
+   1612a:	5d8e8c57          	vmerge.vvm	v24,v24,v29,v0
+   1612e:	05d99263          	bne	s3,t4,16172 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x402>
+   16132:	0444a787          	flw	fa5,68(s1)
+   16136:	0404a707          	flw	fa4,64(s1)
+   1613a:	000ab783          	ld	a5,0(s5)
+   1613e:	964a                	add	a2,a2,s2
+   16140:	93875c57          	vfmul.vf	v24,v24,fa4
+   16144:	038e1c57          	vfadd.vv	v24,v24,v28
+   16148:	03841c57          	vfadd.vv	v24,v24,v8
+   1614c:	7f87d057          	vmfge.vf	v0,v24,fa5
+   16150:	5def8f57          	vmerge.vvm	v30,v30,v31,v0
+   16154:	5d8e8c57          	vmerge.vvm	v24,v24,v29,v0
+   16158:	0cf07057          	vsetvli	zero,zero,e16,mf2,ta,ma
+   1615c:	97b2                	add	a5,a5,a2
+   1615e:	b3e03f57          	vnsrl.wi	v30,v30,0
+   16162:	0c607057          	vsetvli	zero,zero,e8,mf4,ta,ma
+   16166:	b3e03f57          	vnsrl.wi	v30,v30,0
+   1616a:	02078f27          	vse8.v	v30,(a5)
+   1616e:	0d007057          	vsetvli	zero,zero,e32,m1,ta,ma
+   16172:	000a3783          	ld	a5,0(s4)
+   16176:	9436                	add	s0,s0,a3
+   16178:	97ba                	add	a5,a5,a4
+   1617a:	0207ec27          	vse32.v	v24,(a5)
+   1617e:	e72463e3          	bltu	s0,s2,15fe4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x274>
+   16182:	7542                	ld	a0,48(sp)
+   16184:	c509                	beqz	a0,1618e <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x41e>
+   16186:	6586                	ld	a1,64(sp)
+   16188:	8d89                	sub	a1,a1,a0
+   1618a:	318110ef          	jal	274a2 <operator delete(void*, unsigned long)>
+   1618e:	0019a797          	auipc	a5,0x19a
+   16192:	a9a7b783          	ld	a5,-1382(a5) # 1afc28 <_GLOBAL_OFFSET_TABLE_+0x1b60>
+   16196:	6726                	ld	a4,72(sp)
+   16198:	639c                	ld	a5,0(a5)
+   1619a:	8fb9                	xor	a5,a5,a4
+   1619c:	4701                	li	a4,0
+   1619e:	2e0791e3          	bnez	a5,16c80 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf10>
+   161a2:	60ae                	ld	ra,200(sp)
+   161a4:	640e                	ld	s0,192(sp)
+   161a6:	74ea                	ld	s1,184(sp)
+   161a8:	794a                	ld	s2,176(sp)
+   161aa:	79aa                	ld	s3,168(sp)
+   161ac:	7a0a                	ld	s4,160(sp)
+   161ae:	6b4a                	ld	s6,144(sp)
+   161b0:	6baa                	ld	s7,136(sp)
+   161b2:	6c0a                	ld	s8,128(sp)
+   161b4:	7ce6                	ld	s9,120(sp)
+   161b6:	7d46                	ld	s10,112(sp)
+   161b8:	7da6                	ld	s11,104(sp)
+   161ba:	2466                	fld	fs0,88(sp)
+   161bc:	24c6                	fld	fs1,80(sp)
+   161be:	8556                	mv	a0,s5
+   161c0:	6aea                	ld	s5,152(sp)
+   161c2:	6169                	addi	sp,sp,208
+   161c4:	8082                	ret
+   161c6:	300681e3          	beqz	a3,16cc8 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf58>
+   161ca:	fff70793          	addi	a5,a4,-1
+   161ce:	470d                	li	a4,3
+   161d0:	2ef76ce3          	bltu	a4,a5,16cc8 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf58>
+   161d4:	6188                	ld	a0,0(a1)
+   161d6:	2e0509e3          	beqz	a0,16cc8 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf58>
+   161da:	659c                	ld	a5,8(a1)
+   161dc:	2e0786e3          	beqz	a5,16cc8 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf58>
+   161e0:	02f53733          	mulhu	a4,a0,a5
+   161e4:	2e0712e3          	bnez	a4,16cc8 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf58>
+   161e8:	02f9b733          	mulhu	a4,s3,a5
+   161ec:	2c071ee3          	bnez	a4,16cc8 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf58>
+   161f0:	02f50633          	mul	a2,a0,a5
+   161f4:	6d98                	ld	a4,24(a1)
+   161f6:	698c                	ld	a1,16(a1)
+   161f8:	4401                	li	s0,0
+   161fa:	8f0d                	sub	a4,a4,a1
+   161fc:	40275593          	srai	a1,a4,0x2
+   16200:	2cc594e3          	bne	a1,a2,16cc8 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf58>
+   16204:	008bb603          	ld	a2,8(s7)
+   16208:	000bb583          	ld	a1,0(s7)
+   1620c:	8e0d                	sub	a2,a2,a1
+   1620e:	2ac71de3          	bne	a4,a2,16cc8 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf58>
+   16212:	7898                	ld	a4,48(s1)
+   16214:	7490                	ld	a2,40(s1)
+   16216:	8f11                	sub	a4,a4,a2
+   16218:	8709                	srai	a4,a4,0x2
+   1621a:	2ae797e3          	bne	a5,a4,16cc8 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf58>
+   1621e:	008a3583          	ld	a1,8(s4)
+   16222:	000a3803          	ld	a6,0(s4)
+   16226:	8736                	mv	a4,a3
+   16228:	4601                	li	a2,0
+   1622a:	410585b3          	sub	a1,a1,a6
+   1622e:	8589                	srai	a1,a1,0x2
+   16230:	28b79ce3          	bne	a5,a1,16cc8 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf58>
+   16234:	671c                	ld	a5,8(a4)
+   16236:	630c                	ld	a1,0(a4)
+   16238:	8f8d                	sub	a5,a5,a1
+   1623a:	8789                	srai	a5,a5,0x2
+   1623c:	2ef512e3          	bne	a0,a5,16d20 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xfb0>
+   16240:	0605                	addi	a2,a2,1
+   16242:	0761                	addi	a4,a4,24
+   16244:	ff3668e3          	bltu	a2,s3,16234 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x4c4>
+   16248:	4785                	li	a5,1
+   1624a:	0006bd83          	ld	s11,0(a3)
+   1624e:	52f98f63          	beq	s3,a5,1678c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xa1c>
+   16252:	6e98                	ld	a4,24(a3)
+   16254:	4789                	li	a5,2
+   16256:	e43a                	sd	a4,8(sp)
+   16258:	40f98b63          	beq	s3,a5,1666e <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x8fe>
+   1625c:	4791                	li	a5,4
+   1625e:	0306bc83          	ld	s9,48(a3)
+   16262:	4d01                	li	s10,0
+   16264:	00f99463          	bne	s3,a5,1626c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x4fc>
+   16268:	0486bd03          	ld	s10,72(a3)
+   1626c:	57fd                	li	a5,-1
+   1626e:	f802                	sd	zero,48(sp)
+   16270:	fc02                	sd	zero,56(sp)
+   16272:	e082                	sd	zero,64(sp)
+   16274:	8395                	srli	a5,a5,0x5
+   16276:	22a7e8e3          	bltu	a5,a0,16ca6 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf36>
+   1627a:	00451913          	slli	s2,a0,0x4
+   1627e:	854a                	mv	a0,s2
+   16280:	258140ef          	jal	2a4d8 <operator new(unsigned long)>
+   16284:	6094                	ld	a3,0(s1)
+   16286:	992a                	add	s2,s2,a0
+   16288:	f82a                	sd	a0,48(sp)
+   1628a:	fc2a                	sd	a0,56(sp)
+   1628c:	e0ca                	sd	s2,64(sp)
+   1628e:	12068263          	beqz	a3,163b2 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x642>
+   16292:	67a2                	ld	a5,8(sp)
+   16294:	f00004d3          	fmv.w.x	fs1,zero
+   16298:	4b01                	li	s6,0
+   1629a:	4c01                	li	s8,0
+   1629c:	5c078363          	beqz	a5,16862 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xaf2>
+   162a0:	00125797          	auipc	a5,0x125
+   162a4:	6e47a407          	flw	fs0,1764(a5) # 13b984 <_IO_stdin_used+0x4>
+   162a8:	a0a1                	j	162f0 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x580>
+   162aa:	a08727d3          	feq.s	a5,fa4,fs0
+   162ae:	70078363          	beqz	a5,169b4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xc44>
+   162b2:	a09627d3          	feq.s	a5,fa2,fs1
+   162b6:	3e079363          	bnez	a5,1669c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x92c>
+   162ba:	a08627d3          	feq.s	a5,fa2,fs0
+   162be:	6e078b63          	beqz	a5,169b4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xc44>
+   162c2:	a096a7d3          	feq.s	a5,fa3,fs1
+   162c6:	3a078b63          	beqz	a5,1667c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x90c>
+   162ca:	a087a953          	feq.s	s2,fa5,fs0
+   162ce:	00696913          	ori	s2,s2,6
+   162d2:	77e2                	ld	a5,56(sp)
+   162d4:	6706                	ld	a4,64(sp)
+   162d6:	08e78163          	beq	a5,a4,16358 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x5e8>
+   162da:	01078713          	addi	a4,a5,16
+   162de:	0187b023          	sd	s8,0(a5)
+   162e2:	0127a423          	sw	s2,8(a5)
+   162e6:	fc3a                	sd	a4,56(sp)
+   162e8:	0c05                	addi	s8,s8,1
+   162ea:	0b11                	addi	s6,s6,4
+   162ec:	0cdc7363          	bgeu	s8,a3,163b2 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x642>
+   162f0:	67a2                	ld	a5,8(sp)
+   162f2:	016d8733          	add	a4,s11,s6
+   162f6:	00072787          	flw	fa5,0(a4)
+   162fa:	97da                	add	a5,a5,s6
+   162fc:	0007a707          	flw	fa4,0(a5)
+   16300:	3c0c8163          	beqz	s9,166c2 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x952>
+   16304:	016c87b3          	add	a5,s9,s6
+   16308:	0007a607          	flw	fa2,0(a5)
+   1630c:	f00006d3          	fmv.w.x	fa3,zero
+   16310:	000d0663          	beqz	s10,1631c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x5ac>
+   16314:	016d07b3          	add	a5,s10,s6
+   16318:	0007a687          	flw	fa3,0(a5)
+   1631c:	a097a7d3          	feq.s	a5,fa5,fs1
+   16320:	e789                	bnez	a5,1632a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x5ba>
+   16322:	a087a7d3          	feq.s	a5,fa5,fs0
+   16326:	68078763          	beqz	a5,169b4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xc44>
+   1632a:	a09727d3          	feq.s	a5,fa4,fs1
+   1632e:	dfb5                	beqz	a5,162aa <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x53a>
+   16330:	a09627d3          	feq.s	a5,fa2,fs1
+   16334:	3a079863          	bnez	a5,166e4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x974>
+   16338:	a08627d3          	feq.s	a5,fa2,fs0
+   1633c:	66078c63          	beqz	a5,169b4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xc44>
+   16340:	a096a7d3          	feq.s	a5,fa3,fs1
+   16344:	32078c63          	beqz	a5,1667c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x90c>
+   16348:	a087a953          	feq.s	s2,fa5,fs0
+   1634c:	77e2                	ld	a5,56(sp)
+   1634e:	6706                	ld	a4,64(sp)
+   16350:	00496913          	ori	s2,s2,4
+   16354:	f8e793e3          	bne	a5,a4,162da <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x56a>
+   16358:	7742                	ld	a4,48(sp)
+   1635a:	56fd                	li	a3,-1
+   1635c:	8295                	srli	a3,a3,0x5
+   1635e:	e83a                	sd	a4,16(sp)
+   16360:	40e78733          	sub	a4,a5,a4
+   16364:	ec3a                	sd	a4,24(sp)
+   16366:	8711                	srai	a4,a4,0x4
+   16368:	0ad70ee3          	beq	a4,a3,16c24 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xeb4>
+   1636c:	6642                	ld	a2,16(sp)
+   1636e:	78c78a63          	beq	a5,a2,16b02 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xd92>
+   16372:	00171793          	slli	a5,a4,0x1
+   16376:	78e7ea63          	bltu	a5,a4,16b0a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xd9a>
+   1637a:	4801                	li	a6,0
+   1637c:	4701                	li	a4,0
+   1637e:	7a079163          	bnez	a5,16b20 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xdb0>
+   16382:	6662                	ld	a2,24(sp)
+   16384:	00c706b3          	add	a3,a4,a2
+   16388:	01060793          	addi	a5,a2,16
+   1638c:	0126a423          	sw	s2,8(a3)
+   16390:	0186b023          	sd	s8,0(a3)
+   16394:	00f70933          	add	s2,a4,a5
+   16398:	64c04d63          	bgtz	a2,169f2 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xc82>
+   1639c:	67c2                	ld	a5,16(sp)
+   1639e:	66079163          	bnez	a5,16a00 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xc90>
+   163a2:	6094                	ld	a3,0(s1)
+   163a4:	f83a                	sd	a4,48(sp)
+   163a6:	fc4a                	sd	s2,56(sp)
+   163a8:	e0c2                	sd	a6,64(sp)
+   163aa:	0c05                	addi	s8,s8,1
+   163ac:	0b11                	addi	s6,s6,4
+   163ae:	f4dc61e3          	bltu	s8,a3,162f0 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x580>
+   163b2:	0084b903          	ld	s2,8(s1)
+   163b6:	03298b33          	mul	s6,s3,s2
+   163ba:	0c0b47e3          	bltz	s6,16c88 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf18>
+   163be:	000ab023          	sd	zero,0(s5)
+   163c2:	000ab423          	sd	zero,8(s5)
+   163c6:	000ab823          	sd	zero,16(s5)
+   163ca:	340b0163          	beqz	s6,1670c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x99c>
+   163ce:	855a                	mv	a0,s6
+   163d0:	108140ef          	jal	2a4d8 <operator new(unsigned long)>
+   163d4:	01650c33          	add	s8,a0,s6
+   163d8:	00aab023          	sd	a0,0(s5)
+   163dc:	00050023          	sb	zero,0(a0)
+   163e0:	018ab823          	sd	s8,16(s5)
+   163e4:	fffb0613          	addi	a2,s6,-1
+   163e8:	0505                	addi	a0,a0,1
+   163ea:	c609                	beqz	a2,163f4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x684>
+   163ec:	4581                	li	a1,0
+   163ee:	175f20ef          	jal	108d62 <memset>
+   163f2:	8562                	mv	a0,s8
+   163f4:	00aab423          	sd	a0,8(s5)
+   163f8:	4885                	li	a7,1
+   163fa:	4309                	li	t1,2
+   163fc:	4e11                	li	t3,4
+   163fe:	d80902e3          	beqz	s2,16182 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x412>
+   16402:	75c2                	ld	a1,48(sp)
+   16404:	7862                	ld	a6,56(sp)
+   16406:	408906b3          	sub	a3,s2,s0
+   1640a:	0d06f6d7          	vsetvli	a3,a3,e32,m1,ta,ma
+   1640e:	5e003ed7          	vmv.v.i	v29,0
+   16412:	9fd03cd7          	vmv1r.v	v25,v29
+   16416:	19058e63          	beq	a1,a6,165b2 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x842>
+   1641a:	000bb603          	ld	a2,0(s7)
+   1641e:	9fd03e57          	vmv1r.v	v28,v29
+   16422:	9fd03dd7          	vmv1r.v	v27,v29
+   16426:	9fd03d57          	vmv1r.v	v26,v29
+   1642a:	619c                	ld	a5,0(a1)
+   1642c:	4598                	lw	a4,8(a1)
+   1642e:	02f907b3          	mul	a5,s2,a5
+   16432:	00177513          	andi	a0,a4,1
+   16436:	97a2                	add	a5,a5,s0
+   16438:	078a                	slli	a5,a5,0x2
+   1643a:	97b2                	add	a5,a5,a2
+   1643c:	0207ec07          	vle32.v	v24,(a5)
+   16440:	c119                	beqz	a0,16446 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x6d6>
+   16442:	039c1cd7          	vfadd.vv	v25,v25,v24
+   16446:	00277793          	andi	a5,a4,2
+   1644a:	c399                	beqz	a5,16450 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x6e0>
+   1644c:	03ac1d57          	vfadd.vv	v26,v26,v24
+   16450:	00477793          	andi	a5,a4,4
+   16454:	c399                	beqz	a5,1645a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x6ea>
+   16456:	03bc1dd7          	vfadd.vv	v27,v27,v24
+   1645a:	8b21                	andi	a4,a4,8
+   1645c:	c319                	beqz	a4,16462 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x6f2>
+   1645e:	03cc1e57          	vfadd.vv	v28,v28,v24
+   16462:	05c1                	addi	a1,a1,16
+   16464:	fcb813e3          	bne	a6,a1,1642a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x6ba>
+   16468:	000a3583          	ld	a1,0(s4)
+   1646c:	7490                	ld	a2,40(s1)
+   1646e:	0444a787          	flw	fa5,68(s1)
+   16472:	0404a707          	flw	fa4,64(s1)
+   16476:	000ab703          	ld	a4,0(s5)
+   1647a:	00241793          	slli	a5,s0,0x2
+   1647e:	95be                	add	a1,a1,a5
+   16480:	963e                	add	a2,a2,a5
+   16482:	0205ec07          	vle32.v	v24,(a1)
+   16486:	02066407          	vle32.v	v8,(a2)
+   1648a:	93875c57          	vfmul.vf	v24,v24,fa4
+   1648e:	5e003f57          	vmv.v.i	v30,0
+   16492:	038c9c57          	vfadd.vv	v24,v24,v25
+   16496:	5e00bfd7          	vmv.v.i	v31,1
+   1649a:	03841c57          	vfadd.vv	v24,v24,v8
+   1649e:	7f87d057          	vmfge.vf	v0,v24,fa5
+   164a2:	5def8cd7          	vmerge.vvm	v25,v30,v31,v0
+   164a6:	0cf07057          	vsetvli	zero,zero,e16,mf2,ta,ma
+   164aa:	9722                	add	a4,a4,s0
+   164ac:	b3903cd7          	vnsrl.wi	v25,v25,0
+   164b0:	0c607057          	vsetvli	zero,zero,e8,mf4,ta,ma
+   164b4:	b3903cd7          	vnsrl.wi	v25,v25,0
+   164b8:	0d007057          	vsetvli	zero,zero,e32,m1,ta,ma
+   164bc:	02070ca7          	vse8.v	v25,(a4)
+   164c0:	000a3703          	ld	a4,0(s4)
+   164c4:	5d8e8c57          	vmerge.vvm	v24,v24,v29,v0
+   164c8:	973e                	add	a4,a4,a5
+   164ca:	02076c27          	vse32.v	v24,(a4)
+   164ce:	0d198363          	beq	s3,a7,16594 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x824>
+   164d2:	7490                	ld	a2,40(s1)
+   164d4:	000a3583          	ld	a1,0(s4)
+   164d8:	0444a787          	flw	fa5,68(s1)
+   164dc:	0404a707          	flw	fa4,64(s1)
+   164e0:	000ab703          	ld	a4,0(s5)
+   164e4:	963e                	add	a2,a2,a5
+   164e6:	02066c87          	vle32.v	v25,(a2)
+   164ea:	95be                	add	a1,a1,a5
+   164ec:	0205ec07          	vle32.v	v24,(a1)
+   164f0:	00890533          	add	a0,s2,s0
+   164f4:	93875c57          	vfmul.vf	v24,v24,fa4
+   164f8:	038d1c57          	vfadd.vv	v24,v24,v26
+   164fc:	038c9c57          	vfadd.vv	v24,v24,v25
+   16500:	7f87d057          	vmfge.vf	v0,v24,fa5
+   16504:	5def8cd7          	vmerge.vvm	v25,v30,v31,v0
+   16508:	0cf07057          	vsetvli	zero,zero,e16,mf2,ta,ma
+   1650c:	972a                	add	a4,a4,a0
+   1650e:	b3903cd7          	vnsrl.wi	v25,v25,0
+   16512:	0c607057          	vsetvli	zero,zero,e8,mf4,ta,ma
+   16516:	b3903cd7          	vnsrl.wi	v25,v25,0
+   1651a:	0d007057          	vsetvli	zero,zero,e32,m1,ta,ma
+   1651e:	02070ca7          	vse8.v	v25,(a4)
+   16522:	000a3703          	ld	a4,0(s4)
+   16526:	5d8e8c57          	vmerge.vvm	v24,v24,v29,v0
+   1652a:	973e                	add	a4,a4,a5
+   1652c:	02076c27          	vse32.v	v24,(a4)
+   16530:	06698263          	beq	s3,t1,16594 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x824>
+   16534:	7490                	ld	a2,40(s1)
+   16536:	000a3583          	ld	a1,0(s4)
+   1653a:	0444a787          	flw	fa5,68(s1)
+   1653e:	0404a707          	flw	fa4,64(s1)
+   16542:	000ab703          	ld	a4,0(s5)
+   16546:	963e                	add	a2,a2,a5
+   16548:	02066c87          	vle32.v	v25,(a2)
+   1654c:	95be                	add	a1,a1,a5
+   1654e:	0205ec07          	vle32.v	v24,(a1)
+   16552:	954a                	add	a0,a0,s2
+   16554:	93875c57          	vfmul.vf	v24,v24,fa4
+   16558:	038d9c57          	vfadd.vv	v24,v24,v27
+   1655c:	038c9c57          	vfadd.vv	v24,v24,v25
+   16560:	7f87d057          	vmfge.vf	v0,v24,fa5
+   16564:	5def8cd7          	vmerge.vvm	v25,v30,v31,v0
+   16568:	0cf07057          	vsetvli	zero,zero,e16,mf2,ta,ma
+   1656c:	972a                	add	a4,a4,a0
+   1656e:	b3903cd7          	vnsrl.wi	v25,v25,0
+   16572:	0c607057          	vsetvli	zero,zero,e8,mf4,ta,ma
+   16576:	b3903cd7          	vnsrl.wi	v25,v25,0
+   1657a:	0d007057          	vsetvli	zero,zero,e32,m1,ta,ma
+   1657e:	02070ca7          	vse8.v	v25,(a4)
+   16582:	000a3703          	ld	a4,0(s4)
+   16586:	5d8e8c57          	vmerge.vvm	v24,v24,v29,v0
+   1658a:	973e                	add	a4,a4,a5
+   1658c:	02076c27          	vse32.v	v24,(a4)
+   16590:	19c98f63          	beq	s3,t3,1672e <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x9be>
+   16594:	9436                	add	s0,s0,a3
+   16596:	bf2476e3          	bgeu	s0,s2,16182 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x412>
+   1659a:	75c2                	ld	a1,48(sp)
+   1659c:	7862                	ld	a6,56(sp)
+   1659e:	408906b3          	sub	a3,s2,s0
+   165a2:	0d06f6d7          	vsetvli	a3,a3,e32,m1,ta,ma
+   165a6:	5e003ed7          	vmv.v.i	v29,0
+   165aa:	9fd03cd7          	vmv1r.v	v25,v29
+   165ae:	e70596e3          	bne	a1,a6,1641a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x6aa>
+   165b2:	9fd03e57          	vmv1r.v	v28,v29
+   165b6:	9fd03dd7          	vmv1r.v	v27,v29
+   165ba:	9fd03d57          	vmv1r.v	v26,v29
+   165be:	b56d                	j	16468 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x6f8>
+   165c0:	a086a7d3          	feq.s	a5,fa3,fs0
+   165c4:	38078b63          	beqz	a5,1695a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbea>
+   165c8:	a0872753          	feq.s	a4,fa4,fs0
+   165cc:	a087a7d3          	feq.s	a5,fa5,fs0
+   165d0:	0017171b          	slliw	a4,a4,0x1
+   165d4:	8fd9                	or	a5,a5,a4
+   165d6:	00c7e793          	ori	a5,a5,12
+   165da:	2781                	sext.w	a5,a5
+   165dc:	e43e                	sd	a5,8(sp)
+   165de:	b8e1                	j	15eb6 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x146>
+   165e0:	a096a7d3          	feq.s	a5,fa3,fs1
+   165e4:	ebb5                	bnez	a5,16658 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x8e8>
+   165e6:	a086a7d3          	feq.s	a5,fa3,fs0
+   165ea:	36078863          	beqz	a5,1695a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbea>
+   165ee:	a0872753          	feq.s	a4,fa4,fs0
+   165f2:	a087a7d3          	feq.s	a5,fa5,fs0
+   165f6:	0017171b          	slliw	a4,a4,0x1
+   165fa:	8fd9                	or	a5,a5,a4
+   165fc:	0087e793          	ori	a5,a5,8
+   16600:	2781                	sext.w	a5,a5
+   16602:	e43e                	sd	a5,8(sp)
+   16604:	b84d                	j	15eb6 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x146>
+   16606:	f0000653          	fmv.w.x	fa2,zero
+   1660a:	8e0c97e3          	bnez	s9,15ef8 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x188>
+   1660e:	a0c7a7d3          	feq.s	a5,fa5,fa2
+   16612:	ef85                	bnez	a5,1664a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x8da>
+   16614:	a087a7d3          	feq.s	a5,fa5,fs0
+   16618:	34078163          	beqz	a5,1695a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbea>
+   1661c:	a0c727d3          	feq.s	a5,fa4,fa2
+   16620:	20c606d3          	fmv.s	fa3,fa2
+   16624:	860784e3          	beqz	a5,15e8c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x11c>
+   16628:	a096a7d3          	feq.s	a5,fa3,fs1
+   1662c:	dfcd                	beqz	a5,165e6 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x876>
+   1662e:	a087a7d3          	feq.s	a5,fa5,fs0
+   16632:	88078de3          	beqz	a5,15ecc <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x15c>
+   16636:	4785                	li	a5,1
+   16638:	e43e                	sd	a5,8(sp)
+   1663a:	b8b5                	j	15eb6 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x146>
+   1663c:	9fd03e57          	vmv1r.v	v28,v29
+   16640:	9fd03dd7          	vmv1r.v	v27,v29
+   16644:	9fd03d57          	vmv1r.v	v26,v29
+   16648:	b401                	j	16048 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x2d8>
+   1664a:	a0c727d3          	feq.s	a5,fa4,fa2
+   1664e:	f3e5                	bnez	a5,1662e <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x8be>
+   16650:	a08727d3          	feq.s	a5,fa4,fs0
+   16654:	30078363          	beqz	a5,1695a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbea>
+   16658:	a087a7d3          	feq.s	a5,fa5,fs0
+   1665c:	0027e793          	ori	a5,a5,2
+   16660:	e43e                	sd	a5,8(sp)
+   16662:	b891                	j	15eb6 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x146>
+   16664:	4581                	li	a1,0
+   16666:	6fcf20ef          	jal	108d62 <memset>
+   1666a:	8562                	mv	a0,s8
+   1666c:	b29d                	j	15fd2 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x262>
+   1666e:	4c81                	li	s9,0
+   16670:	4d01                	li	s10,0
+   16672:	beed                	j	1626c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x4fc>
+   16674:	0486bc83          	ld	s9,72(a3)
+   16678:	fd8ff06f          	j	15e50 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xe0>
+   1667c:	a086a7d3          	feq.s	a5,fa3,fs0
+   16680:	32078a63          	beqz	a5,169b4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xc44>
+   16684:	a08727d3          	feq.s	a5,fa4,fs0
+   16688:	a087a953          	feq.s	s2,fa5,fs0
+   1668c:	0017979b          	slliw	a5,a5,0x1
+   16690:	00f96933          	or	s2,s2,a5
+   16694:	00c96913          	ori	s2,s2,12
+   16698:	2901                	sext.w	s2,s2
+   1669a:	b925                	j	162d2 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x562>
+   1669c:	a096a7d3          	feq.s	a5,fa3,fs1
+   166a0:	e3ad                	bnez	a5,16702 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x992>
+   166a2:	a086a7d3          	feq.s	a5,fa3,fs0
+   166a6:	30078763          	beqz	a5,169b4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xc44>
+   166aa:	a08727d3          	feq.s	a5,fa4,fs0
+   166ae:	a087a953          	feq.s	s2,fa5,fs0
+   166b2:	0017979b          	slliw	a5,a5,0x1
+   166b6:	00f96933          	or	s2,s2,a5
+   166ba:	00896913          	ori	s2,s2,8
+   166be:	2901                	sext.w	s2,s2
+   166c0:	b909                	j	162d2 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x562>
+   166c2:	f0000653          	fmv.w.x	fa2,zero
+   166c6:	c40d17e3          	bnez	s10,16314 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x5a4>
+   166ca:	a0c7a7d3          	feq.s	a5,fa5,fa2
+   166ce:	e39d                	bnez	a5,166f4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x984>
+   166d0:	a087a7d3          	feq.s	a5,fa5,fs0
+   166d4:	2e078063          	beqz	a5,169b4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xc44>
+   166d8:	a0c727d3          	feq.s	a5,fa4,fa2
+   166dc:	20c606d3          	fmv.s	fa3,fa2
+   166e0:	bc0785e3          	beqz	a5,162aa <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x53a>
+   166e4:	a096a7d3          	feq.s	a5,fa3,fs1
+   166e8:	dfcd                	beqz	a5,166a2 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x932>
+   166ea:	a087a953          	feq.s	s2,fa5,fs0
+   166ee:	be090de3          	beqz	s2,162e8 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x578>
+   166f2:	b6c5                	j	162d2 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x562>
+   166f4:	a0c727d3          	feq.s	a5,fa4,fa2
+   166f8:	fbed                	bnez	a5,166ea <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x97a>
+   166fa:	a08727d3          	feq.s	a5,fa4,fs0
+   166fe:	2a078b63          	beqz	a5,169b4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xc44>
+   16702:	a087a953          	feq.s	s2,fa5,fs0
+   16706:	00296913          	ori	s2,s2,2
+   1670a:	b6e1                	j	162d2 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x562>
+   1670c:	000ab023          	sd	zero,0(s5)
+   16710:	000ab823          	sd	zero,16(s5)
+   16714:	4501                	li	a0,0
+   16716:	b9f9                	j	163f4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x684>
+   16718:	000ab023          	sd	zero,0(s5)
+   1671c:	000ab823          	sd	zero,16(s5)
+   16720:	4501                	li	a0,0
+   16722:	b845                	j	15fd2 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x262>
+   16724:	4c01                	li	s8,0
+   16726:	4d81                	li	s11,0
+   16728:	4c81                	li	s9,0
+   1672a:	f26ff06f          	j	15e50 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xe0>
+   1672e:	7490                	ld	a2,40(s1)
+   16730:	000a3583          	ld	a1,0(s4)
+   16734:	0444a787          	flw	fa5,68(s1)
+   16738:	0404a707          	flw	fa4,64(s1)
+   1673c:	000ab703          	ld	a4,0(s5)
+   16740:	963e                	add	a2,a2,a5
+   16742:	02066c07          	vle32.v	v24,(a2)
+   16746:	95be                	add	a1,a1,a5
+   16748:	0205ec87          	vle32.v	v25,(a1)
+   1674c:	954a                	add	a0,a0,s2
+   1674e:	93975cd7          	vfmul.vf	v25,v25,fa4
+   16752:	039e1cd7          	vfadd.vv	v25,v25,v28
+   16756:	039c1cd7          	vfadd.vv	v25,v25,v24
+   1675a:	7f97d057          	vmfge.vf	v0,v25,fa5
+   1675e:	5def8c57          	vmerge.vvm	v24,v30,v31,v0
+   16762:	0cf07057          	vsetvli	zero,zero,e16,mf2,ta,ma
+   16766:	972a                	add	a4,a4,a0
+   16768:	b3803c57          	vnsrl.wi	v24,v24,0
+   1676c:	0c607057          	vsetvli	zero,zero,e8,mf4,ta,ma
+   16770:	b3803c57          	vnsrl.wi	v24,v24,0
+   16774:	0d007057          	vsetvli	zero,zero,e32,m1,ta,ma
+   16778:	02070c27          	vse8.v	v24,(a4)
+   1677c:	000a3703          	ld	a4,0(s4)
+   16780:	5d9e8cd7          	vmerge.vvm	v25,v25,v29,v0
+   16784:	97ba                	add	a5,a5,a4
+   16786:	0207eca7          	vse32.v	v25,(a5)
+   1678a:	b529                	j	16594 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x824>
+   1678c:	4c81                	li	s9,0
+   1678e:	e402                	sd	zero,8(sp)
+   16790:	4d01                	li	s10,0
+   16792:	bce9                	j	1626c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x4fc>
+   16794:	4b01                	li	s6,0
+   16796:	00125797          	auipc	a5,0x125
+   1679a:	1ee7a407          	flw	fs0,494(a5) # 13b984 <_IO_stdin_used+0x4>
+   1679e:	a83d                	j	167dc <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xa6c>
+   167a0:	a086a7d3          	feq.s	a5,fa3,fs0
+   167a4:	1a078b63          	beqz	a5,1695a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbea>
+   167a8:	a09727d3          	feq.s	a5,fa4,fs1
+   167ac:	ebc1                	bnez	a5,1683c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xacc>
+   167ae:	a08727d3          	feq.s	a5,fa4,fs0
+   167b2:	1a078463          	beqz	a5,1695a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbea>
+   167b6:	a087a953          	feq.s	s2,fa5,fs0
+   167ba:	00c96913          	ori	s2,s2,12
+   167be:	77e2                	ld	a5,56(sp)
+   167c0:	6706                	ld	a4,64(sp)
+   167c2:	26f70d63          	beq	a4,a5,16a3c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xccc>
+   167c6:	01078713          	addi	a4,a5,16
+   167ca:	01b7b023          	sd	s11,0(a5)
+   167ce:	0127a423          	sw	s2,8(a5)
+   167d2:	fc3a                	sd	a4,56(sp)
+   167d4:	0d85                	addi	s11,s11,1
+   167d6:	0b11                	addi	s6,s6,4
+   167d8:	faddff63          	bgeu	s11,a3,15f96 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x226>
+   167dc:	016d07b3          	add	a5,s10,s6
+   167e0:	0007a787          	flw	fa5,0(a5)
+   167e4:	140c0b63          	beqz	s8,1693a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbca>
+   167e8:	016c07b3          	add	a5,s8,s6
+   167ec:	0007a687          	flw	fa3,0(a5)
+   167f0:	020c8c63          	beqz	s9,16828 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xab8>
+   167f4:	a097a7d3          	feq.s	a5,fa5,fs1
+   167f8:	016c8733          	add	a4,s9,s6
+   167fc:	00072707          	flw	fa4,0(a4)
+   16800:	e789                	bnez	a5,1680a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xa9a>
+   16802:	a087a7d3          	feq.s	a5,fa5,fs0
+   16806:	14078a63          	beqz	a5,1695a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbea>
+   1680a:	a096a7d3          	feq.s	a5,fa3,fs1
+   1680e:	dbc9                	beqz	a5,167a0 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xa30>
+   16810:	a09727d3          	feq.s	a5,fa4,fs1
+   16814:	e3b1                	bnez	a5,16858 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xae8>
+   16816:	a08727d3          	feq.s	a5,fa4,fs0
+   1681a:	14078063          	beqz	a5,1695a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbea>
+   1681e:	a087a953          	feq.s	s2,fa5,fs0
+   16822:	00896913          	ori	s2,s2,8
+   16826:	bf61                	j	167be <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xa4e>
+   16828:	a097a7d3          	feq.s	a5,fa5,fs1
+   1682c:	cfed                	beqz	a5,16926 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbb6>
+   1682e:	a096a7d3          	feq.s	a5,fa3,fs1
+   16832:	e39d                	bnez	a5,16858 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xae8>
+   16834:	a086a7d3          	feq.s	a5,fa3,fs0
+   16838:	12078163          	beqz	a5,1695a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbea>
+   1683c:	a087a953          	feq.s	s2,fa5,fs0
+   16840:	00496913          	ori	s2,s2,4
+   16844:	bfad                	j	167be <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xa4e>
+   16846:	f0000753          	fmv.w.x	fa4,zero
+   1684a:	a0e7a7d3          	feq.s	a5,fa5,fa4
+   1684e:	e789                	bnez	a5,16858 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xae8>
+   16850:	a087a7d3          	feq.s	a5,fa5,fs0
+   16854:	10078363          	beqz	a5,1695a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbea>
+   16858:	a087a953          	feq.s	s2,fa5,fs0
+   1685c:	f6090ce3          	beqz	s2,167d4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xa64>
+   16860:	bfb9                	j	167be <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xa4e>
+   16862:	00125797          	auipc	a5,0x125
+   16866:	1227a407          	flw	fs0,290(a5) # 13b984 <_IO_stdin_used+0x4>
+   1686a:	a83d                	j	168a8 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xb38>
+   1686c:	a086a7d3          	feq.s	a5,fa3,fs0
+   16870:	14078263          	beqz	a5,169b4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xc44>
+   16874:	a09727d3          	feq.s	a5,fa4,fs1
+   16878:	e7c9                	bnez	a5,16902 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xb92>
+   1687a:	a08727d3          	feq.s	a5,fa4,fs0
+   1687e:	12078b63          	beqz	a5,169b4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xc44>
+   16882:	a087a953          	feq.s	s2,fa5,fs0
+   16886:	00c96913          	ori	s2,s2,12
+   1688a:	77e2                	ld	a5,56(sp)
+   1688c:	6706                	ld	a4,64(sp)
+   1688e:	20f70163          	beq	a4,a5,16a90 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xd20>
+   16892:	01078713          	addi	a4,a5,16
+   16896:	0187b023          	sd	s8,0(a5)
+   1689a:	0127a423          	sw	s2,8(a5)
+   1689e:	fc3a                	sd	a4,56(sp)
+   168a0:	0c05                	addi	s8,s8,1
+   168a2:	0b11                	addi	s6,s6,4
+   168a4:	b0dc77e3          	bgeu	s8,a3,163b2 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x642>
+   168a8:	016d87b3          	add	a5,s11,s6
+   168ac:	0007a787          	flw	fa5,0(a5)
+   168b0:	0e0c8463          	beqz	s9,16998 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xc28>
+   168b4:	016c87b3          	add	a5,s9,s6
+   168b8:	0007a687          	flw	fa3,0(a5)
+   168bc:	020d0a63          	beqz	s10,168f0 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xb80>
+   168c0:	a097a7d3          	feq.s	a5,fa5,fs1
+   168c4:	016d0733          	add	a4,s10,s6
+   168c8:	00072707          	flw	fa4,0(a4)
+   168cc:	e781                	bnez	a5,168d4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xb64>
+   168ce:	a087a7d3          	feq.s	a5,fa5,fs0
+   168d2:	c3ed                	beqz	a5,169b4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xc44>
+   168d4:	a096a7d3          	feq.s	a5,fa3,fs1
+   168d8:	dbd1                	beqz	a5,1686c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xafc>
+   168da:	a09727d3          	feq.s	a5,fa4,fs1
+   168de:	ef9d                	bnez	a5,1691c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbac>
+   168e0:	a08727d3          	feq.s	a5,fa4,fs0
+   168e4:	cbe1                	beqz	a5,169b4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xc44>
+   168e6:	a087a953          	feq.s	s2,fa5,fs0
+   168ea:	00896913          	ori	s2,s2,8
+   168ee:	bf71                	j	1688a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xb1a>
+   168f0:	a097a7d3          	feq.s	a5,fa5,fs1
+   168f4:	cf85                	beqz	a5,1692c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbbc>
+   168f6:	a096a7d3          	feq.s	a5,fa3,fs1
+   168fa:	e38d                	bnez	a5,1691c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbac>
+   168fc:	a086a7d3          	feq.s	a5,fa3,fs0
+   16900:	cbd5                	beqz	a5,169b4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xc44>
+   16902:	a087a953          	feq.s	s2,fa5,fs0
+   16906:	00496913          	ori	s2,s2,4
+   1690a:	b741                	j	1688a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xb1a>
+   1690c:	f0000753          	fmv.w.x	fa4,zero
+   16910:	a0e7a7d3          	feq.s	a5,fa5,fa4
+   16914:	e781                	bnez	a5,1691c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xbac>
+   16916:	a087a7d3          	feq.s	a5,fa5,fs0
+   1691a:	cfc9                	beqz	a5,169b4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xc44>
+   1691c:	a087a953          	feq.s	s2,fa5,fs0
+   16920:	f80900e3          	beqz	s2,168a0 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xb30>
+   16924:	b79d                	j	1688a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xb1a>
+   16926:	f0000753          	fmv.w.x	fa4,zero
+   1692a:	bde1                	j	16802 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xa92>
+   1692c:	f0000753          	fmv.w.x	fa4,zero
+   16930:	bf79                	j	168ce <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xb5e>
+   16932:	4c01                	li	s8,0
+   16934:	4c81                	li	s9,0
+   16936:	d1aff06f          	j	15e50 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xe0>
+   1693a:	f00c86e3          	beqz	s9,16846 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xad6>
+   1693e:	f00006d3          	fmv.w.x	fa3,zero
+   16942:	016c87b3          	add	a5,s9,s6
+   16946:	0007a707          	flw	fa4,0(a5)
+   1694a:	a0d7a7d3          	feq.s	a5,fa5,fa3
+   1694e:	ec0791e3          	bnez	a5,16810 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xaa0>
+   16952:	a087a7d3          	feq.s	a5,fa5,fs0
+   16956:	ea079de3          	bnez	a5,16810 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xaa0>
+   1695a:	4541                	li	a0,16
+   1695c:	249110ef          	jal	283a4 <__cxa_allocate_exception>
+   16960:	00125597          	auipc	a1,0x125
+   16964:	6b858593          	addi	a1,a1,1720 # 13c018 <__rseq_flags+0x670>
+   16968:	84aa                	mv	s1,a0
+   1696a:	7f2150ef          	jal	2c15c <std::invalid_argument::invalid_argument(char const*)>
+   1696e:	00199797          	auipc	a5,0x199
+   16972:	2ba7b783          	ld	a5,698(a5) # 1afc28 <_GLOBAL_OFFSET_TABLE_+0x1b60>
+   16976:	6726                	ld	a4,72(sp)
+   16978:	639c                	ld	a5,0(a5)
+   1697a:	8fb9                	xor	a5,a5,a4
+   1697c:	4701                	li	a4,0
+   1697e:	30079163          	bnez	a5,16c80 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf10>
+   16982:	00198617          	auipc	a2,0x198
+   16986:	c3663603          	ld	a2,-970(a2) # 1ae5b8 <_GLOBAL_OFFSET_TABLE_+0x4f0>
+   1698a:	0019b597          	auipc	a1,0x19b
+   1698e:	4b65b583          	ld	a1,1206(a1) # 1b1e40 <_GLOBAL_OFFSET_TABLE_+0x3d78>
+   16992:	8526                	mv	a0,s1
+   16994:	21b130ef          	jal	2a3ae <__cxa_throw>
+   16998:	f60d0ae3          	beqz	s10,1690c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xb9c>
+   1699c:	f00006d3          	fmv.w.x	fa3,zero
+   169a0:	016d07b3          	add	a5,s10,s6
+   169a4:	0007a707          	flw	fa4,0(a5)
+   169a8:	a0d7a7d3          	feq.s	a5,fa5,fa3
+   169ac:	f79d                	bnez	a5,168da <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xb6a>
+   169ae:	a087a7d3          	feq.s	a5,fa5,fs0
+   169b2:	f785                	bnez	a5,168da <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xb6a>
+   169b4:	4541                	li	a0,16
+   169b6:	1ef110ef          	jal	283a4 <__cxa_allocate_exception>
+   169ba:	00125597          	auipc	a1,0x125
+   169be:	65e58593          	addi	a1,a1,1630 # 13c018 <__rseq_flags+0x670>
+   169c2:	84aa                	mv	s1,a0
+   169c4:	798150ef          	jal	2c15c <std::invalid_argument::invalid_argument(char const*)>
+   169c8:	00199797          	auipc	a5,0x199
+   169cc:	2607b783          	ld	a5,608(a5) # 1afc28 <_GLOBAL_OFFSET_TABLE_+0x1b60>
+   169d0:	6726                	ld	a4,72(sp)
+   169d2:	639c                	ld	a5,0(a5)
+   169d4:	8fb9                	xor	a5,a5,a4
+   169d6:	4701                	li	a4,0
+   169d8:	2a079463          	bnez	a5,16c80 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf10>
+   169dc:	00198617          	auipc	a2,0x198
+   169e0:	bdc63603          	ld	a2,-1060(a2) # 1ae5b8 <_GLOBAL_OFFSET_TABLE_+0x4f0>
+   169e4:	0019b597          	auipc	a1,0x19b
+   169e8:	45c5b583          	ld	a1,1116(a1) # 1b1e40 <_GLOBAL_OFFSET_TABLE_+0x3d78>
+   169ec:	8526                	mv	a0,s1
+   169ee:	1c1130ef          	jal	2a3ae <__cxa_throw>
+   169f2:	65c2                	ld	a1,16(sp)
+   169f4:	853a                	mv	a0,a4
+   169f6:	f042                	sd	a6,32(sp)
+   169f8:	22cf20ef          	jal	108c24 <memmove>
+   169fc:	7802                	ld	a6,32(sp)
+   169fe:	872a                	mv	a4,a0
+   16a00:	65e2                	ld	a1,24(sp)
+   16a02:	6542                	ld	a0,16(sp)
+   16a04:	f442                	sd	a6,40(sp)
+   16a06:	f03a                	sd	a4,32(sp)
+   16a08:	29b100ef          	jal	274a2 <operator delete(void*, unsigned long)>
+   16a0c:	7822                	ld	a6,40(sp)
+   16a0e:	7702                	ld	a4,32(sp)
+   16a10:	ba49                	j	163a2 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x632>
+   16a12:	65c2                	ld	a1,16(sp)
+   16a14:	853a                	mv	a0,a4
+   16a16:	f03e                	sd	a5,32(sp)
+   16a18:	e442                	sd	a6,8(sp)
+   16a1a:	20af20ef          	jal	108c24 <memmove>
+   16a1e:	6822                	ld	a6,8(sp)
+   16a20:	7782                	ld	a5,32(sp)
+   16a22:	872a                	mv	a4,a0
+   16a24:	65e2                	ld	a1,24(sp)
+   16a26:	6542                	ld	a0,16(sp)
+   16a28:	f43e                	sd	a5,40(sp)
+   16a2a:	f042                	sd	a6,32(sp)
+   16a2c:	e43a                	sd	a4,8(sp)
+   16a2e:	275100ef          	jal	274a2 <operator delete(void*, unsigned long)>
+   16a32:	77a2                	ld	a5,40(sp)
+   16a34:	7802                	ld	a6,32(sp)
+   16a36:	6722                	ld	a4,8(sp)
+   16a38:	d4eff06f          	j	15f86 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x216>
+   16a3c:	7642                	ld	a2,48(sp)
+   16a3e:	57fd                	li	a5,-1
+   16a40:	8395                	srli	a5,a5,0x5
+   16a42:	40c706b3          	sub	a3,a4,a2
+   16a46:	ec36                	sd	a3,24(sp)
+   16a48:	e832                	sd	a2,16(sp)
+   16a4a:	8691                	srai	a3,a3,0x4
+   16a4c:	1ef68b63          	beq	a3,a5,16c42 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xed2>
+   16a50:	0ee60663          	beq	a2,a4,16b3c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xdcc>
+   16a54:	00169613          	slli	a2,a3,0x1
+   16a58:	16d66363          	bltu	a2,a3,16bbe <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xe4e>
+   16a5c:	e402                	sd	zero,8(sp)
+   16a5e:	4701                	li	a4,0
+   16a60:	1a061a63          	bnez	a2,16c14 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xea4>
+   16a64:	6662                	ld	a2,24(sp)
+   16a66:	00c707b3          	add	a5,a4,a2
+   16a6a:	01060693          	addi	a3,a2,16
+   16a6e:	0127a423          	sw	s2,8(a5)
+   16a72:	01b7b023          	sd	s11,0(a5)
+   16a76:	00d70933          	add	s2,a4,a3
+   16a7a:	12c04163          	bgtz	a2,16b9c <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xe2c>
+   16a7e:	67c2                	ld	a5,16(sp)
+   16a80:	12079363          	bnez	a5,16ba6 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xe36>
+   16a84:	67a2                	ld	a5,8(sp)
+   16a86:	6094                	ld	a3,0(s1)
+   16a88:	f83a                	sd	a4,48(sp)
+   16a8a:	fc4a                	sd	s2,56(sp)
+   16a8c:	e0be                	sd	a5,64(sp)
+   16a8e:	b399                	j	167d4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xa64>
+   16a90:	7642                	ld	a2,48(sp)
+   16a92:	57fd                	li	a5,-1
+   16a94:	8395                	srli	a5,a5,0x5
+   16a96:	40c706b3          	sub	a3,a4,a2
+   16a9a:	ec36                	sd	a3,24(sp)
+   16a9c:	e832                	sd	a2,16(sp)
+   16a9e:	8691                	srai	a3,a3,0x4
+   16aa0:	18f68263          	beq	a3,a5,16c24 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xeb4>
+   16aa4:	0ae60e63          	beq	a2,a4,16b60 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xdf0>
+   16aa8:	00169613          	slli	a2,a3,0x1
+   16aac:	10d66463          	bltu	a2,a3,16bb4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xe44>
+   16ab0:	e402                	sd	zero,8(sp)
+   16ab2:	4701                	li	a4,0
+   16ab4:	14061863          	bnez	a2,16c04 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xe94>
+   16ab8:	6662                	ld	a2,24(sp)
+   16aba:	00c707b3          	add	a5,a4,a2
+   16abe:	01060693          	addi	a3,a2,16
+   16ac2:	0127a423          	sw	s2,8(a5)
+   16ac6:	0187b023          	sd	s8,0(a5)
+   16aca:	00d70933          	add	s2,a4,a3
+   16ace:	0ac04b63          	bgtz	a2,16b84 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xe14>
+   16ad2:	67c2                	ld	a5,16(sp)
+   16ad4:	efcd                	bnez	a5,16b8e <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xe1e>
+   16ad6:	67a2                	ld	a5,8(sp)
+   16ad8:	6094                	ld	a3,0(s1)
+   16ada:	f83a                	sd	a4,48(sp)
+   16adc:	fc4a                	sd	s2,56(sp)
+   16ade:	e0be                	sd	a5,64(sp)
+   16ae0:	b3c1                	j	168a0 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xb30>
+   16ae2:	00170793          	addi	a5,a4,1
+   16ae6:	04e7f463          	bgeu	a5,a4,16b2e <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xdbe>
+   16aea:	5785                	li	a5,-31
+   16aec:	8385                	srli	a5,a5,0x1
+   16aee:	f03e                	sd	a5,32(sp)
+   16af0:	853e                	mv	a0,a5
+   16af2:	1e7130ef          	jal	2a4d8 <operator new(unsigned long)>
+   16af6:	7782                	ld	a5,32(sp)
+   16af8:	872a                	mv	a4,a0
+   16afa:	00f50833          	add	a6,a0,a5
+   16afe:	c6aff06f          	j	15f68 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x1f8>
+   16b02:	00170793          	addi	a5,a4,1
+   16b06:	00e7fd63          	bgeu	a5,a4,16b20 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xdb0>
+   16b0a:	5785                	li	a5,-31
+   16b0c:	8385                	srli	a5,a5,0x1
+   16b0e:	f03e                	sd	a5,32(sp)
+   16b10:	853e                	mv	a0,a5
+   16b12:	1c7130ef          	jal	2a4d8 <operator new(unsigned long)>
+   16b16:	7782                	ld	a5,32(sp)
+   16b18:	872a                	mv	a4,a0
+   16b1a:	00f50833          	add	a6,a0,a5
+   16b1e:	b095                	j	16382 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0x612>
+   16b20:	00f6f363          	bgeu	a3,a5,16b26 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xdb6>
+   16b24:	87b6                	mv	a5,a3
+   16b26:	0792                	slli	a5,a5,0x4
+   16b28:	f03e                	sd	a5,32(sp)
+   16b2a:	853e                	mv	a0,a5
+   16b2c:	b7dd                	j	16b12 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xda2>
+   16b2e:	00f6f363          	bgeu	a3,a5,16b34 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xdc4>
+   16b32:	87b6                	mv	a5,a3
+   16b34:	0792                	slli	a5,a5,0x4
+   16b36:	f03e                	sd	a5,32(sp)
+   16b38:	853e                	mv	a0,a5
+   16b3a:	bf65                	j	16af2 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xd82>
+   16b3c:	00168713          	addi	a4,a3,1
+   16b40:	06d76f63          	bltu	a4,a3,16bbe <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xe4e>
+   16b44:	00e7f363          	bgeu	a5,a4,16b4a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xdda>
+   16b48:	873e                	mv	a4,a5
+   16b4a:	00471793          	slli	a5,a4,0x4
+   16b4e:	e43e                	sd	a5,8(sp)
+   16b50:	853e                	mv	a0,a5
+   16b52:	187130ef          	jal	2a4d8 <operator new(unsigned long)>
+   16b56:	67a2                	ld	a5,8(sp)
+   16b58:	872a                	mv	a4,a0
+   16b5a:	97aa                	add	a5,a5,a0
+   16b5c:	e43e                	sd	a5,8(sp)
+   16b5e:	b719                	j	16a64 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xcf4>
+   16b60:	00168713          	addi	a4,a3,1
+   16b64:	04d76863          	bltu	a4,a3,16bb4 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xe44>
+   16b68:	00e7f363          	bgeu	a5,a4,16b6e <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xdfe>
+   16b6c:	873e                	mv	a4,a5
+   16b6e:	00471793          	slli	a5,a4,0x4
+   16b72:	e43e                	sd	a5,8(sp)
+   16b74:	853e                	mv	a0,a5
+   16b76:	163130ef          	jal	2a4d8 <operator new(unsigned long)>
+   16b7a:	67a2                	ld	a5,8(sp)
+   16b7c:	872a                	mv	a4,a0
+   16b7e:	97aa                	add	a5,a5,a0
+   16b80:	e43e                	sd	a5,8(sp)
+   16b82:	bf1d                	j	16ab8 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xd48>
+   16b84:	65c2                	ld	a1,16(sp)
+   16b86:	853a                	mv	a0,a4
+   16b88:	09cf20ef          	jal	108c24 <memmove>
+   16b8c:	872a                	mv	a4,a0
+   16b8e:	65e2                	ld	a1,24(sp)
+   16b90:	6542                	ld	a0,16(sp)
+   16b92:	f03a                	sd	a4,32(sp)
+   16b94:	10f100ef          	jal	274a2 <operator delete(void*, unsigned long)>
+   16b98:	7702                	ld	a4,32(sp)
+   16b9a:	bf35                	j	16ad6 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xd66>
+   16b9c:	65c2                	ld	a1,16(sp)
+   16b9e:	853a                	mv	a0,a4
+   16ba0:	084f20ef          	jal	108c24 <memmove>
+   16ba4:	872a                	mv	a4,a0
+   16ba6:	65e2                	ld	a1,24(sp)
+   16ba8:	6542                	ld	a0,16(sp)
+   16baa:	f03a                	sd	a4,32(sp)
+   16bac:	0f7100ef          	jal	274a2 <operator delete(void*, unsigned long)>
+   16bb0:	7702                	ld	a4,32(sp)
+   16bb2:	bdc9                	j	16a84 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xd14>
+   16bb4:	5785                	li	a5,-31
+   16bb6:	8385                	srli	a5,a5,0x1
+   16bb8:	e43e                	sd	a5,8(sp)
+   16bba:	853e                	mv	a0,a5
+   16bbc:	bf6d                	j	16b76 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xe06>
+   16bbe:	5785                	li	a5,-31
+   16bc0:	8385                	srli	a5,a5,0x1
+   16bc2:	e43e                	sd	a5,8(sp)
+   16bc4:	853e                	mv	a0,a5
+   16bc6:	b771                	j	16b52 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xde2>
+   16bc8:	00199797          	auipc	a5,0x199
+   16bcc:	0607b783          	ld	a5,96(a5) # 1afc28 <_GLOBAL_OFFSET_TABLE_+0x1b60>
+   16bd0:	6726                	ld	a4,72(sp)
+   16bd2:	639c                	ld	a5,0(a5)
+   16bd4:	8fb9                	xor	a5,a5,a4
+   16bd6:	4701                	li	a4,0
+   16bd8:	e7c5                	bnez	a5,16c80 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf10>
+   16bda:	00125517          	auipc	a0,0x125
+   16bde:	fbe50513          	addi	a0,a0,-66 # 13bb98 <__rseq_flags+0x1f0>
+   16be2:	1042b0ef          	jal	41ce6 <std::__throw_length_error(char const*)>
+   16be6:	00199797          	auipc	a5,0x199
+   16bea:	0427b783          	ld	a5,66(a5) # 1afc28 <_GLOBAL_OFFSET_TABLE_+0x1b60>
+   16bee:	6726                	ld	a4,72(sp)
+   16bf0:	639c                	ld	a5,0(a5)
+   16bf2:	8fb9                	xor	a5,a5,a4
+   16bf4:	4701                	li	a4,0
+   16bf6:	e7c9                	bnez	a5,16c80 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf10>
+   16bf8:	00125517          	auipc	a0,0x125
+   16bfc:	4f850513          	addi	a0,a0,1272 # 13c0f0 <__rseq_flags+0x748>
+   16c00:	0e62b0ef          	jal	41ce6 <std::__throw_length_error(char const*)>
+   16c04:	00c7f363          	bgeu	a5,a2,16c0a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xe9a>
+   16c08:	863e                	mv	a2,a5
+   16c0a:	00461793          	slli	a5,a2,0x4
+   16c0e:	e43e                	sd	a5,8(sp)
+   16c10:	853e                	mv	a0,a5
+   16c12:	b795                	j	16b76 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xe06>
+   16c14:	00c7f363          	bgeu	a5,a2,16c1a <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xeaa>
+   16c18:	863e                	mv	a2,a5
+   16c1a:	00461793          	slli	a5,a2,0x4
+   16c1e:	e43e                	sd	a5,8(sp)
+   16c20:	853e                	mv	a0,a5
+   16c22:	bf05                	j	16b52 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xde2>
+   16c24:	00199797          	auipc	a5,0x199
+   16c28:	0047b783          	ld	a5,4(a5) # 1afc28 <_GLOBAL_OFFSET_TABLE_+0x1b60>
+   16c2c:	6726                	ld	a4,72(sp)
+   16c2e:	639c                	ld	a5,0(a5)
+   16c30:	8fb9                	xor	a5,a5,a4
+   16c32:	4701                	li	a4,0
+   16c34:	e7b1                	bnez	a5,16c80 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf10>
+   16c36:	00125517          	auipc	a0,0x125
+   16c3a:	1b250513          	addi	a0,a0,434 # 13bde8 <__rseq_flags+0x440>
+   16c3e:	0a82b0ef          	jal	41ce6 <std::__throw_length_error(char const*)>
+   16c42:	00199797          	auipc	a5,0x199
+   16c46:	fe67b783          	ld	a5,-26(a5) # 1afc28 <_GLOBAL_OFFSET_TABLE_+0x1b60>
+   16c4a:	6726                	ld	a4,72(sp)
+   16c4c:	639c                	ld	a5,0(a5)
+   16c4e:	8fb9                	xor	a5,a5,a4
+   16c50:	4701                	li	a4,0
+   16c52:	e79d                	bnez	a5,16c80 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf10>
+   16c54:	00125517          	auipc	a0,0x125
+   16c58:	19450513          	addi	a0,a0,404 # 13bde8 <__rseq_flags+0x440>
+   16c5c:	08a2b0ef          	jal	41ce6 <std::__throw_length_error(char const*)>
+   16c60:	842a                	mv	s0,a0
+   16c62:	8526                	mv	a0,s1
+   16c64:	7aa110ef          	jal	2840e <__cxa_free_exception>
+   16c68:	1808                	addi	a0,sp,48
+   16c6a:	8f6ff0ef          	jal	15d60 <std::vector<snn::(anonymous namespace)::Event, std::allocator<snn::(anonymous namespace)::Event> >::~vector()>
+   16c6e:	00199797          	auipc	a5,0x199
+   16c72:	fba7b783          	ld	a5,-70(a5) # 1afc28 <_GLOBAL_OFFSET_TABLE_+0x1b60>
+   16c76:	6726                	ld	a4,72(sp)
+   16c78:	639c                	ld	a5,0(a5)
+   16c7a:	8fb9                	xor	a5,a5,a4
+   16c7c:	4701                	li	a4,0
+   16c7e:	cbf1                	beqz	a5,16d52 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xfe2>
+   16c80:	00101097          	auipc	ra,0x101
+   16c84:	93c080e7          	jalr	-1732(ra) # 1175bc <__stack_chk_fail>
+   16c88:	00199797          	auipc	a5,0x199
+   16c8c:	fa07b783          	ld	a5,-96(a5) # 1afc28 <_GLOBAL_OFFSET_TABLE_+0x1b60>
+   16c90:	6726                	ld	a4,72(sp)
+   16c92:	639c                	ld	a5,0(a5)
+   16c94:	8fb9                	xor	a5,a5,a4
+   16c96:	4701                	li	a4,0
+   16c98:	f7e5                	bnez	a5,16c80 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf10>
+   16c9a:	00125517          	auipc	a0,0x125
+   16c9e:	efe50513          	addi	a0,a0,-258 # 13bb98 <__rseq_flags+0x1f0>
+   16ca2:	0442b0ef          	jal	41ce6 <std::__throw_length_error(char const*)>
+   16ca6:	00199797          	auipc	a5,0x199
+   16caa:	f827b783          	ld	a5,-126(a5) # 1afc28 <_GLOBAL_OFFSET_TABLE_+0x1b60>
+   16cae:	6726                	ld	a4,72(sp)
+   16cb0:	639c                	ld	a5,0(a5)
+   16cb2:	8fb9                	xor	a5,a5,a4
+   16cb4:	4701                	li	a4,0
+   16cb6:	f7e9                	bnez	a5,16c80 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf10>
+   16cb8:	00125517          	auipc	a0,0x125
+   16cbc:	43850513          	addi	a0,a0,1080 # 13c0f0 <__rseq_flags+0x748>
+   16cc0:	0262b0ef          	jal	41ce6 <std::__throw_length_error(char const*)>
+   16cc4:	842a                	mv	s0,a0
+   16cc6:	b74d                	j	16c68 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xef8>
+   16cc8:	4541                	li	a0,16
+   16cca:	6da110ef          	jal	283a4 <__cxa_allocate_exception>
+   16cce:	00125597          	auipc	a1,0x125
+   16cd2:	46258593          	addi	a1,a1,1122 # 13c130 <__rseq_flags+0x788>
+   16cd6:	842a                	mv	s0,a0
+   16cd8:	484150ef          	jal	2c15c <std::invalid_argument::invalid_argument(char const*)>
+   16cdc:	00199797          	auipc	a5,0x199
+   16ce0:	f4c7b783          	ld	a5,-180(a5) # 1afc28 <_GLOBAL_OFFSET_TABLE_+0x1b60>
+   16ce4:	6726                	ld	a4,72(sp)
+   16ce6:	639c                	ld	a5,0(a5)
+   16ce8:	8fb9                	xor	a5,a5,a4
+   16cea:	4701                	li	a4,0
+   16cec:	fbd1                	bnez	a5,16c80 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf10>
+   16cee:	00198617          	auipc	a2,0x198
+   16cf2:	8ca63603          	ld	a2,-1846(a2) # 1ae5b8 <_GLOBAL_OFFSET_TABLE_+0x4f0>
+   16cf6:	0019b597          	auipc	a1,0x19b
+   16cfa:	14a5b583          	ld	a1,330(a1) # 1b1e40 <_GLOBAL_OFFSET_TABLE_+0x3d78>
+   16cfe:	8522                	mv	a0,s0
+   16d00:	6ae130ef          	jal	2a3ae <__cxa_throw>
+   16d04:	4541                	li	a0,16
+   16d06:	69e110ef          	jal	283a4 <__cxa_allocate_exception>
+   16d0a:	00125597          	auipc	a1,0x125
+   16d0e:	42658593          	addi	a1,a1,1062 # 13c130 <__rseq_flags+0x788>
+   16d12:	842a                	mv	s0,a0
+   16d14:	448150ef          	jal	2c15c <std::invalid_argument::invalid_argument(char const*)>
+   16d18:	b7d1                	j	16cdc <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf6c>
+   16d1a:	842a                	mv	s0,a0
+   16d1c:	b7b1                	j	16c68 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xef8>
+   16d1e:	b789                	j	16c60 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xef0>
+   16d20:	4541                	li	a0,16
+   16d22:	682110ef          	jal	283a4 <__cxa_allocate_exception>
+   16d26:	00125597          	auipc	a1,0x125
+   16d2a:	43258593          	addi	a1,a1,1074 # 13c158 <__rseq_flags+0x7b0>
+   16d2e:	842a                	mv	s0,a0
+   16d30:	42c150ef          	jal	2c15c <std::invalid_argument::invalid_argument(char const*)>
+   16d34:	b765                	j	16cdc <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf6c>
+   16d36:	87aa                	mv	a5,a0
+   16d38:	8522                	mv	a0,s0
+   16d3a:	843e                	mv	s0,a5
+   16d3c:	6d2110ef          	jal	2840e <__cxa_free_exception>
+   16d40:	00199797          	auipc	a5,0x199
+   16d44:	ee87b783          	ld	a5,-280(a5) # 1afc28 <_GLOBAL_OFFSET_TABLE_+0x1b60>
+   16d48:	6726                	ld	a4,72(sp)
+   16d4a:	639c                	ld	a5,0(a5)
+   16d4c:	8fb9                	xor	a5,a5,a4
+   16d4e:	4701                	li	a4,0
+   16d50:	fb85                	bnez	a5,16c80 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf10>
+   16d52:	8522                	mv	a0,s0
+   16d54:	2a1c80ef          	jal	df7f4 <_Unwind_Resume>
+   16d58:	4541                	li	a0,16
+   16d5a:	64a110ef          	jal	283a4 <__cxa_allocate_exception>
+   16d5e:	00125597          	auipc	a1,0x125
+   16d62:	3fa58593          	addi	a1,a1,1018 # 13c158 <__rseq_flags+0x7b0>
+   16d66:	842a                	mv	s0,a0
+   16d68:	3f4150ef          	jal	2c15c <std::invalid_argument::invalid_argument(char const*)>
+   16d6c:	bf85                	j	16cdc <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xf6c>
+   16d6e:	b7e1                	j	16d36 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xfc6>
+   16d70:	b7d9                	j	16d36 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xfc6>
+   16d72:	b7d1                	j	16d36 <snn::step_sparse_rvv_temporal4(snn::Layer const&, std::vector<float, std::allocator<float> > const&, std::vector<float, std::allocator<float> > const*, unsigned long, snn::State&, bool)+0xfc6>

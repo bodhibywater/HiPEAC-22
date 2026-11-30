@@ -1,0 +1,8 @@
+{
+  "revision": "d1b606583ad82a2bf557abc0602a01dfcb4da9fd",
+  "binary_sha256": "0f2d166beb4e0adfbc216dd018b1bcf8094b18a4cacbd9b98100d1e49c1fb51c",
+  "gem5_sha256": "7fcdc18e63a8dbf0c2f6f59f6308e309d8d624b4053591d53627f14e83b626ea",
+  "runner_sha256": "a36e1e439dacc05d198711bfbd3c34c90dc9e2f58c37914ea1f8d18065bce06c",
+  "samples": 8,
+  "vlen": 256
+}
