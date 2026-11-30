@@ -592,7 +592,7 @@ static std::vector<std::uint8_t> fused_m2_acc1(
     voltage = __riscv_vfadd_vv_f32m2(voltage, bias, vl);
 
     // Independently spike/reset each lane, exactly as in advance_rvv.
-    const vbool32_t fired = __riscv_vmfge_vf_f32m2_b16(
+    const vbool16_t fired = __riscv_vmfge_vf_f32m2_b16(
         voltage, layer.threshold, vl);
     const vfloat32m2_t zero = __riscv_vfmv_v_f_f32m2(0.0F, vl);
     const vfloat32m2_t next = __riscv_vmerge_vvm_f32m2(
@@ -689,7 +689,7 @@ std::vector<std::uint8_t> fused_multi_m2_impl(
     voltage = __riscv_vfadd_vv_f32m2(voltage, current, vl);
     voltage = __riscv_vfadd_vv_f32m2(voltage, bias, vl);
 
-    const vbool32_t fired = __riscv_vmfge_vf_f32m2_b16(
+    const vbool16_t fired = __riscv_vmfge_vf_f32m2_b16(
         voltage, layer.threshold, vl);
     const vfloat32m2_t zero = __riscv_vfmv_v_f_f32m2(0.0F, vl);
     const vfloat32m2_t next = __riscv_vmerge_vvm_f32m2(
