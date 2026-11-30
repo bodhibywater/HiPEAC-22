@@ -12,9 +12,13 @@ This research prototype uses standard RVV instructions to coalesce repeated inpu
 - [64-image performance and architectural counters](results/temporal_study/B_64/summary.csv)
 - [16-image full factorial data](results/temporal_study/B_16/summary.csv)
 - [Trace-derived temporal reuse](results/temporal_study/B_64/temporal_reuse.csv)
-- [Supplementary control implementation (pending local validation)](https://github.com/bodhibywater/HiPEAC-22/tree/research/submission-controls)
+- [Supplementary control implementation (evaluated revision d1b6065)](https://github.com/bodhibywater/HiPEAC-22/tree/d1b606583ad82a2bf557abc0602a01dfcb4da9fd)
+- [24 supplementary runs, including the matched-LMUL controls and fixed-density recurrence microbenchmark](results/submission_controls/)
+- [Final audit and assembly findings](docs/submission_evaluation.md)
+- [Matched 64-image results](results/submission_controls/Controls_64/summary.csv) · [Matched 16-image results](results/submission_controls/Controls_16/summary.csv) · [Synthetic recurrence](results/submission_controls/Recurrence/summary.csv)
+- [Regenerate quantitative paper figures from archived CSVs](scripts/reproduce_paper_figures.py)
 
-The archived study reports 2.45× simulated speedup relative to the fastest tested conventional LMUL1 sparse RVV kernel, and 1.93× relative to the single-timestep LMUL2 window-driver control on the 16-image workload. All 88 runs passed exact reference-spike and prediction checking. These are simulated results on a single architecture and feedforward network, not physical-hardware measurements.
+**Final result:** the eight-step LMUL2 shared/resident tile achieves 2.07× simulated speedup (51.8% fewer cycles) over the fastest of six conventional kernels (LMUL2 ACC2) on the same 64-image trace and executable, and 2.05× on 16 images. The original factorial retains its own LMUL1 ACC4 reference (2.45× on 64 images in the original executable). At fixed 12.5% spike density, the synthetic layer's shared kernel achieves 0.63×, 0.77× and 2.06× versus conventional LMUL2 ACC1 for disjoint, random and repeated activity. All 103 network runs passed exact PyTorch spike/prediction checking; the nine synthetic runs match conventional reference spikes and final state. These are simulated results, not silicon measurements.
 
 ## Reproduce the archived temporal study
 
@@ -49,6 +53,42 @@ python3 run_temporal_study.py --suite custom \
 The commands are a reproduction recipe, not a claim of a fresh independent reproduction. Output directories must not already exist. Use the exact archived trace rather than regenerating a nominally equivalent one. The runner validates the RV64 binaries, QEMU correctness, full reference checks, workload checksums and model configuration. It extracts the first complete ROI statistics block; do not sum the exit dump. Setup and reference checking are excluded; allocations, activity preparation, state resets, both layers and classification are included.
 
 To reproduce A-only runs use revision `e0f26988bc5c50a5e83a75aaa5c66bf1e8ab12c1`, the archived study runner and the corresponding A_2/A_16 traces; see each manifest for the original command and environment.
+
+## Reproduce the matched-LMUL and recurrence follow-up
+
+From the main checkout, keep the exact archived traces reachable and build the supplemental evaluated revision in a separate worktree:
+
+```bash
+ARCHIVE="$(pwd)/results/temporal_study"
+git worktree add --detach ../hipeac-controls d1b606583ad82a2bf557abc0602a01dfcb4da9fd
+cd ../hipeac-controls
+export GEM5_ROOT="$HOME/gem5-sim"
+export GEM5_BIN="$GEM5_ROOT/build/RISCV/gem5.opt"
+cmake -S . -B build-riscv-m5 -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_CXX_COMPILER=riscv64-linux-gnu-g++ \
+  -DCMAKE_CXX_FLAGS="-march=rv64gcv -mabi=lp64d" \
+  -DCMAKE_EXE_LINKER_FLAGS="-static" \
+  -DSNN_GEM5=ON -DGEM5_ROOT="$GEM5_ROOT"
+BASELINES=(sparse_rvv_fused sparse_rvv_fused_acc2 sparse_rvv_fused_acc4
+  sparse_rvv_fused_m2_acc1 sparse_rvv_fused_m2_acc2 sparse_rvv_fused_m2_acc4)
+python3 run_temporal_study.py --suite custom --trace "$ARCHIVE/B_16/trace_im.bin" \
+  --modes "${BASELINES[@]}" sparse_rvv_tile4_m2_shared_reg sparse_rvv_tile8_m2_shared_reg \
+  --out "$HOME/hipeac-reproduction/Controls_16" --fail-fast
+python3 run_recurrence_study.py --samples 8 --out "$HOME/hipeac-reproduction/Recurrence"
+python3 run_temporal_study.py --suite custom --no-build --trace "$ARCHIVE/B_64/trace_im.bin" \
+  --modes "${BASELINES[@]}" sparse_rvv_tile8_m2_shared_reg \
+  --out "$HOME/hipeac-reproduction/Controls_64" --fail-fast
+```
+
+The original runner's `speedup_vs_best_sparse` field retains its historical LMUL1 definition. For the final matched comparisons, compute the minimum cycles across all six passing conventional kernels within the same suite. Do not mix binary revisions. Use the archived summary and raw logs for the paper; the synthetic benchmark is a separate layer experiment, not a classification test.
+
+From the main checkout, with numpy, pandas and matplotlib installed, run:
+
+```bash
+python3 scripts/reproduce_paper_figures.py --out paper_figures
+```
+
+This regenerates the five quantitative plots from raw archived summary tables. The paper's conceptual dataflow illustration is not derived from measured data.
 
 ## Historical documentation
 
