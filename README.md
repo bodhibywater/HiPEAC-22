@@ -4,6 +4,14 @@ HiPEAC Student Challenge 2027 — Option C. Harishan Ramanan, Anshuman Nautiyal,
 
 This research prototype uses standard RVV instructions to coalesce repeated input spikes across time, share loaded weight vectors, and optionally retain neuron state across chronological LIF updates. It does not require a custom instruction or accelerator.
 
+## Licence and citation
+
+The original project software and associated software documentation are available under the [MIT License](LICENSE). This permission also covers the authors' original software in the linked research branches and archived evaluated source revisions. The evaluated commits themselves remain unchanged for reproducibility.
+
+Third-party components and materials retain their applicable terms. In particular, the MNIST-derived artifacts, external simulator/toolchain software, and third-party code appearing in generated disassembly are not relicensed by this notice. The MIT grant is not a blanket licence for the paper or all archived data.
+
+Please use [CITATION.cff](CITATION.cff) to cite this software artifact. GitHub exposes the citation metadata through its citation feature. The metadata identifies the research software, not an accepted or published conference paper.
+
 ## Research artifact
 
 - [Final A+B implementation (exact evaluated revision)](https://github.com/bodhibywater/HiPEAC-22/tree/15c4b2fe617ad745e8904466ef145ff079926b59)

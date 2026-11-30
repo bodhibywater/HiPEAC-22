@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this research software, please cite it using the metadata below."
+title: "Exploiting Spatiotemporal Spike Locality for SNN Inference on RISC-V Vector Processors"
+type: software
+authors:
+  - family-names: Ramanan
+    given-names: Harishan
+    affiliation: Imperial College London
+  - family-names: Nautiyal
+    given-names: Anshuman
+    affiliation: Imperial College London
+  - family-names: Bywater
+    given-names: Bodhi
+    affiliation: Imperial College London
+  - family-names: Subramaniyam
+    given-names: Arun
+    affiliation: Imperial College London
+date-released: "2026-11-30"
+repository-code: "https://github.com/bodhibywater/HiPEAC-22"
+license: MIT
+abstract: "Standard RISC-V vector execution for spiking neural network inference, using temporal event coalescing, shared weight-vector loads and configurable spatiotemporal tiles. Research artifact for the HiPEAC Student Challenge 2027 (Option C)."
+keywords:
+  - RISC-V
+  - RVV
+  - spiking neural networks
+  - gem5
+  - temporal locality
